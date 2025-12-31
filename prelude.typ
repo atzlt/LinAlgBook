@@ -1,0 +1,62 @@
+#import "@preview/theorion:0.4.1": *
+#import cosmos.rainbow: *
+#import "@preview/cetz:0.4.2" as cetz
+
+// Drawing utilities
+
+#let arrowline(..args, color: black, label: none, anchor: none) = {
+  cetz.draw.set-style(
+    mark: (end: (symbol: ")>", fill: color)),
+    stroke: color,
+    content: (frame: "rect", stroke: none, padding: .1)
+  )
+  cetz.draw.line(..args, name: "_line")
+  if label != none {
+    cetz.draw.content("_line.end", label, anchor: anchor)
+  }
+}
+
+#let canvas(it, ..args) = figure(cetz.canvas(it), ..args)
+
+// Theorion environments
+#let render-fn-clouds(
+  fill: red,
+  prefix: none,
+  title: "",
+  full-title: auto,
+  ..args,
+  body,
+) = {
+  // Main rendering
+  let rendered = block(inset: 1em, fill: fill, radius: .4em, width: 100%, ..args)[
+    #if full-title != "" {
+      strong(full-title) + sym.space
+    }
+    #body
+  ]
+  if "html" in dictionary(std) {
+    // HTML rendering
+    context if target() == "html" {
+      html.elem("div", attrs: (
+        style: "background: "
+          + fill.to-hex()
+          + "; border-radius: .4em; padding: 1em; width: 100%; box-sizing: border-box; margin-bottom: .5em;",
+      ))[
+        #if full-title != "" {
+          strong(full-title) + sym.space.nobreak + sym.space.nobreak
+        }
+        #body
+      ]
+    } else {
+      rendered
+    }
+  } else {
+    rendered
+  }
+}
+#let (example-counter, example-box, example, show-example) = make-frame(
+  "example",
+  theorion-i18n-map.at("example"),
+  counter: theorem-counter,
+  render: render-fn-clouds.with(fill: olive.lighten(85%)),
+)
