@@ -7,6 +7,7 @@
   fontset-cjk: "source",
   font-cjk-map: (
     strong: (cjk: "hei:bold", latin: "sans"),
+    emph: (cjk: "song:underline", latin: "serif")
   ),
   font-latin: (
     serif: "TeX Gyre Pagella",
@@ -33,7 +34,7 @@
 #set text(lang: "zh", size: 12pt, spacing: 0.25em)
 #set par(
   first-line-indent: 0em,
-  leading: 0.8em,
+  leading: 0.9em,
   spacing: 1.5em,
 )
 
@@ -41,10 +42,18 @@
 #set-leading-zero(true)
 #show: show-theorion
 #show: show-example
+#show: show-exercise
 
 #show math.equation: set text(font: (
   "TeX Gyre Pagella Math",
   "FandolSong",
 ))
+
+#show heading.where(level: 2): it => block(fill: blue.transparentize(90%), inset: 5pt, it)
+#show heading.where(level: 3): it => block(stroke: (bottom: blue + 1pt), inset: (bottom: 5pt), text(fill: blue, it))
+
+#outline()
+
+#pagebreak()
 
 #include "./parts/part1.typ"

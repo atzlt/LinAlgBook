@@ -54,9 +54,30 @@
     rendered
   }
 }
+#let render-fn-simple(
+  prefix: none,
+  title: "",
+  full-title: auto,
+  body,
+) = {
+  if full-title != "" {
+    strong[#full-title.] + sym.space
+  }
+  body
+  parbreak()
+}
 #let (example-counter, example-box, example, show-example) = make-frame(
   "example",
   theorion-i18n-map.at("example"),
   counter: theorem-counter,
   render: render-fn-clouds.with(fill: olive.lighten(85%)),
 )
+#let (exercise-counter, exercise-box, exercise, show-exercise) = make-frame(
+  "exercise",
+  "习题",
+  inherited-levels: 1,
+  render: render-fn-simple,
+)
+// Misc
+
+#let exercise-section = heading([习题], level: 3, numbering: none, outlined: false)
