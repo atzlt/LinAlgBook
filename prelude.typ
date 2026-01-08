@@ -2,11 +2,13 @@
 #import cosmos.rainbow: *
 #import "@preview/cetz:0.4.2" as cetz
 
+#import "shorthand.typ": *
+
 // Drawing utilities
 
 #let arrowline(..args, color: black, label: none, anchor: none) = {
   cetz.draw.set-style(
-    mark: (end: (symbol: ")>", fill: color)),
+    mark: (end: (symbol: ")>", fill: color, stroke: (dash: "solid"))),
     stroke: color,
     content: (frame: "rect", stroke: none, padding: .1)
   )
@@ -16,7 +18,7 @@
   }
 }
 
-#let canvas(it, ..args) = figure(cetz.canvas(it), ..args)
+#let canvas(it, ..args, scale: 100%) = figure(cetz.canvas(it, length: 28.35pt * scale), ..args)
 
 // Theorion environments
 #let render-fn-clouds(
@@ -70,12 +72,12 @@
   "example",
   theorion-i18n-map.at("example"),
   counter: theorem-counter,
-  render: render-fn-clouds.with(fill: olive.lighten(85%)),
+  render: render-fn-clouds.with(fill: olive.lighten(90%)),
 )
 #let (exercise-counter, exercise-box, exercise, show-exercise) = make-frame(
   "exercise",
   "习题",
-  inherited-levels: 1,
+  inherited-levels: 2,
   render: render-fn-simple,
 )
 // Misc

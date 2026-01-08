@@ -6,7 +6,7 @@
 
 不准确地说, *线性空间*是向量构成的空间.
 
-这张纸所在的平面就是一个线性空间的例子. 在平面上, 向量通常用一个箭头来表示. 为了简单起见, 我们总是把箭头的起点画在同一个点.
+这张纸所在的平面就是一个线性空间的例子. 在平面上, 向量通常用一个箭头来表示. 为了简单起见, 我们总是把箭头的起点画在同一个点. #footnote[因此, 有时为了叙述方便, 我们会用向量的终点来指代一个向量.]
 
 我们通常用小写字母 $u$, $v$ 等来表示向量.
 
@@ -384,7 +384,7 @@
 读者可能会尝试仿照上一节, 定义一个空间的维数: 如果一个空间至少需要用 $d$ 个向量张成, 称它是 $d$ 维的. 但这里有一个细微的漏洞.
 
 #example[
-  所有多项式可以构成一个线性空间: 多项式加上多项式也是多项式; 多项式乘以一个实数也是多项式. 我们试着找出一些多项式来张成多项式线性空间.
+  所有一元多项式可以构成一个线性空间: 多项式加上多项式也是多项式; 多项式乘以一个实数也是多项式. 我们试着找出一些多项式来张成多项式线性空间.
 
   假设我们找出了一些多项式 $P_1,P_2,...,P_n$. 假设其中次数最大的多项式是 $d$ 次的. 我们发现, 两个至多 $d$ 次的多项式的线性组合仍然至多是 $d$ 次. 所以, 我们不可能用这组多项式来张成整个空间: 我们无法线性组合出任何大于 $d$ 次的多项式. 也就是说, 我们不能用任何有限个向量张成这个空间: 这个线性空间是_无限维_的!
 
@@ -510,69 +510,90 @@ _本书大部分时候都默认线性空间是有限维的; 不过, 如果一些
 
 === 坐标表示
 
-假设 $V$ 是有限维线性空间. 那么我们可以给 $V$ 选取一组基 $v_1,v_2,...,v_d$. 我们知道, $V$ 中每一个向量 $w$ 都可以唯一地写成基向量的线性组合: $w=alpha_1 v_1+alpha_2 v_2+...+alpha_d v_d$. 因此, 我们现在可以用 $alpha_1 v_1+alpha_2 v_2+...+alpha_d v_d$ 这样的线性组合, 不重复不遗漏地表示出 $V$ 中的所有向量.
+假设 $V$ 是有限维线性空间. 那么我们可以给 $V$ 选取一组基 $v_1,v_2,...,v_d$. 我们知道, $V$ 中每一个向量 $w$ 都可以唯一地写成基向量的线性组合: $w=alpha_1 v_1+alpha_2 v_2+...+alpha_d v_d$. 因此, 我们现在可以用 $alpha_1 v_1+alpha_2 v_2+...+alpha_d v_d$ 这样的线性组合, 不重复不遗漏地表示出 $V$ 中的所有向量. $alpha_i$ 被称为 $w$ *沿 $v_i$ 方向的分量*.
 
-如果我们固定一组基不动, 那么我们可以更进一步, 将基向量省去, 并把这个线性组合简记为 $(alpha_1,alpha_2,...,alpha_d)$. 也就是说, $V$ 中的每一个向量都可以唯一地写成这样的 $d$ 个数字构成的有序对. 这被称为 $V$ 中向量的*坐标表示*, 因为它很像我们中学学过的坐标: 用一组数 (一个坐标) 来表示空间中的一个向量.
+如果我们固定一组基不动, 那么我们可以将每一个向量都用它沿各个基向量的分量来表示. 通常将这 $d$ 个分量写成 *$d$ 维列向量* 的形式: $vec(alpha_1, alpha_2, dots.v, alpha_d)$. 也就是说, $V$ 中的每一个向量都可以唯一地写成这样的 $d$ 个数字构成的列向量. 这被称为 $V$ 中向量在基 $v_1,v_2,...,v_d$ 下的*坐标表示*, 因为它很像我们中学学过的坐标: 用一组数 (一个坐标) 来表示空间中的一个向量.
 
 用坐标表示, 我们可以很方便地描述空间中的向量. 例如, 如果我们在平面上选取互相垂直的两个向量 $e_1,e_2$ 作为基, 我们就得到了我们最熟悉的平面坐标:
 
-#canvas({
-  arrowline(
-    (-3, 0),
-    (3, 0),
-    label: $x$,
-    anchor: "west",
-    color: gray,
-    stroke: 0.5pt,
-  )
-  arrowline(
-    (0, -3),
-    (0, 3),
-    label: $y$,
-    anchor: "south",
-    color: gray,
-    stroke: 0.5pt,
-  )
+#canvas(
+  {
+    for i in range(-3, 4) {
+      cetz.draw.line(
+        (i, -3.5),
+        (i, 3.5),
+        stroke: 0.2pt + gray,
+      )
+      cetz.draw.line(
+        (-3.5, i),
+        (3.5, i),
+        stroke: 0.2pt + gray,
+      )
+    }
+    arrowline(
+      (-3.5, 0),
+      (3.5, 0),
+      label: $x$,
+      anchor: "west",
+      color: gray,
+      stroke: 0.5pt,
+    )
+    arrowline(
+      (0, -3.5),
+      (0, 3.5),
+      label: $y$,
+      anchor: "south",
+      color: gray,
+      stroke: 0.5pt,
+    )
 
-  arrowline(
-    (0, 0),
-    (1, 0),
-    label: $e_1$,
-    anchor: "north-west",
-  )
-  arrowline(
-    (0, 0),
-    (0, 1),
-    label: $e_2$,
-    anchor: "south-east",
-  )
+    arrowline(
+      (0, 0),
+      (1, 0),
+      label: $e_1$,
+      anchor: "north-west",
+    )
+    arrowline(
+      (0, 0),
+      (0, 1),
+      label: $e_2$,
+      anchor: "south-east",
+    )
 
-  arrowline(
-    (0, 0),
-    (2, 3),
-    label: $(2,3)$,
-    anchor: "south-west",
-    color: blue,
-  )
-  arrowline(
-    (0, 0),
-    (1.5, -2),
-    label: $(3/2,-2)$,
-    anchor: "north-west",
-    color: blue,
-  )
-  arrowline(
-    (0, 0),
-    (-2, -1),
-    label: $(-2,-1)$,
-    anchor: "north-east",
-    color: blue,
-  )
-})
+    arrowline(
+      (0, 0),
+      (2, 3),
+      label: $vec(2, 3)$,
+      anchor: "south-west",
+      color: blue,
+    )
+    arrowline(
+      (0, 0),
+      (1.5, -2),
+      label: $vec(3/2, -2)$,
+      anchor: "north-west",
+      color: blue,
+    )
+    arrowline(
+      (0, 0),
+      (-2, -1),
+      label: $vec(-2, -1)$,
+      anchor: "north-east",
+      color: blue,
+    )
+  },
+  caption: [平面上的坐标表示],
+)
 
 类似地, 如果我们选取空间中两两垂直的三个向量, 我们就可以得到熟悉的空间坐标.
 
-通常, $d$ 个实数构成的有序对 (也就是形如 $(alpha_1,alpha_2,...,alpha_d)$) 构成的集合被记为 $RR^d$. 我们已经看到, 如果选定了一组基 $e_1,e_2$, 那么根据坐标表示, 平面上的每一个向量都可以用两个数 $(alpha_1,alpha_2)$ 来表示. 因此, 我们也用 $RR^2$ 来表示 (选定了一组基 $e_1,e_2$ 的) 平面. 类似的, 我们也可以用 $RR^3$ 来表示3维空间, 用 $RR^d$ 来表示 $d$ 维空间.
+所有 $d$ 维列向量 (也就是形如 $vec(alpha_1, alpha_2, dots.v, alpha_d)$) 构成的集合被记为 $RR^d$. 我们已经看到, 如果选定了一组基 $e_1,e_2$, 那么根据坐标表示, 平面上的每一个向量都可以用两个数 $(alpha_1,alpha_2)$ 来表示. 因此, 我们也用 $RR^2$ 来表示 (选定了一组基 $e_1,e_2$ 的) 平面. 类似的, 我们也可以用 $RR^3$ 来表示3维空间, 用 $RR^d$ 来表示 $d$ 维空间.
+
+$RR^d$ 中的加法与数乘运算非常简单:
+
++ 向量加法就是每一个分量分别相加: $vec(alpha_1, dots.v, alpha_d)+vec(beta_1, dots.v, beta_d)=vec(alpha_1+beta_1, dots.v, alpha_d+beta_d)$.
+
++ 向量数乘就是每一个分量分别作乘法: $k vec(alpha_1, dots.v, alpha_d)=vec(k alpha_1, dots.v, k alpha_d)$.
 
 那么, 我们为什么不直接使用坐标来研究线性空间呢? 这背后有很多原因.
 
@@ -618,7 +639,17 @@ _本书大部分时候都默认线性空间是有限维的; 不过, 如果一些
   证明, 对于有限维空间 $V$, $V$ 的维数还可以这样定义 (也就是说, 下面定义出的维数等于我们在文中定义的维数): $V$ 的维数是 $V$ 中能选取出的线性无关向量的最大个数.
 ]
 
+#exercise[
+  证明, 对于有限维空间 $V$, $V$ 的维数还可以这样定义: $V$ 的维数是 $V$ 中任意一组基中的向量个数.
+]
+
+#exercise[
+  对一任何正整数 $d$, 验证所有次数不超过 $d$ 的一元多项式在通常的加法和乘法下构成一个 $d$ 维线性空间. (提示: $1,x,x^2,...,x^d$可以构成一组基.)
+]<ex:fin-deg-poly>
+
 == 线性映射
+
+=== 线性映射的定义
 
 很大一部分数学研究的是具有特定结构的对象以及它们之间的映射. 在线性代数中, "具有特定结构的对象" 指的当然是线性空间; 它们之间的映射就是_线性映射_.
 
@@ -643,6 +674,7 @@ _本书大部分时候都默认线性空间是有限维的; 不过, 如果一些
     )
     arrowline((5.5, 0), (6.5, 0), stroke: 1pt)
   },
+  scale: 70%,
   caption: [这不是一个线性映射],
 )<not-lin-map>
 
@@ -659,14 +691,120 @@ _本书大部分时候都默认线性空间是有限维的; 不过, 如果一些
     line((7, 1.5), (13, -1))
     arrowline((5.5, 0), (6.5, 0), stroke: 1pt)
   },
+  scale: 70%,
   caption: [这是一个线性映射],
+  placement: auto,
 )<lin-map>
 
 @fig:lin-map 展示了一个直线到平面的线性映射; 在这个映射下, 直线被映射到了平面里的一条直线, 所以看起来仍然是一个线性空间. #footnote[当然, 严格地说, 还需要这条直线经过平面上的0向量.]
 
-如何用数学的语言来描述 "保持线性结构" 这件事呢? 我们已经看到, 一个线性空间最为重要的结构是向量加法和数乘. 因此, 我们希望一个线性映射可以保持这两个结构. 这就引出了下面的定义.
+再来看一些从平面到平面的例子. 方便起见, 我们选定平面的一组基.
 
-=== 线性映射
+#canvas(
+  {
+    import cetz.draw: *
+    for i in range(-3, 4) {
+      line((-3.5, i), (3.5, i), stroke: 0.5pt + gray)
+      line((i, 3.5), (i, -3.5), stroke: 0.5pt + gray)
+    }
+    for i in range(-3, 4) {
+      hobby(
+        (5.5, i),
+        (6.5, i + 0.2),
+        (11.5, i - 0.2),
+        (12.5, i),
+        stroke: 0.5pt + gray,
+      )
+      hobby(
+        (i + 9, 3.5),
+        (i + 9.3, 1.5),
+        (i + 8.7, -1.5),
+        (i + 9, -3.5),
+        stroke: 0.5pt + gray,
+      )
+    }
+    arrowline(
+      (0, 0),
+      (0, 1),
+      color: blue,
+      label: $e_2$,
+      anchor: "west",
+    )
+    arrowline(
+      (0, 0),
+      (1, 0),
+      color: blue,
+      label: $e_1$,
+      anchor: "west",
+    )
+
+    arrowline((4, 0), (5, 0))
+  },
+  scale: 80%,
+  caption: [一个平面到平面的映射],
+)<plane-map-non-lin>
+
+在@fig:plane-map-non-lin 所示的映射下, 平面确实 "看起来还是一个平面"; 但是它的线性结构被破坏了, 这一点从它网格变形可以看出来; 映射后的平面不再有向量加法等线性结构. 一个线性映射不能让网格弯曲变形.
+
+#canvas(
+  {
+    import cetz.draw: *
+    for i in range(-3, 4) {
+      line((-3.5, i), (3.5, i), stroke: 0.5pt + gray)
+      line((i, 3.5), (i, -3.5), stroke: 0.5pt + gray)
+    }
+    for i in range(-3, 4) {
+      line(
+        (5.5, 0.9 * (i - 0.2)),
+        (12.5, 0.9 * (i + 0.2)),
+        stroke: 0.5pt + gray,
+      )
+      line(
+        (i + 9.4, 3.5),
+        (i + 8.6, -3.5),
+        stroke: 0.5pt + gray,
+      )
+    }
+    arrowline(
+      (0, 0),
+      (0, 1),
+      color: blue,
+      label: $e_2$,
+      anchor: "west",
+    )
+    arrowline(
+      (0, 0),
+      (1, 0),
+      color: blue,
+      label: $e_1$,
+      anchor: "west",
+    )
+
+    arrowline((4, 0), (5, 0))
+
+    arrowline(
+      (9, 0),
+      (10.015, 0.05),
+      color: blue,
+      label: $e_1$,
+      anchor: "west",
+    )
+    arrowline(
+      (9, 0),
+      (9.105, 0.915),
+      color: blue,
+      label: $e_2$,
+      anchor: "west",
+    )
+  },
+  scale: 80%,
+  placement: auto,
+  caption: [一个平面到平面的线性映射],
+)<plane-map-lin>
+
+@fig:plane-map-lin 中所示的映射就是一个线性映射的例子; 在这个映射下, 尽管网格被压缩, 旋转, 但它基本的 "网格" 结构被保持了, 我们仍然可以在其上谈论向量加法, 向量数乘等等.
+
+如何用数学的语言来描述 "保持线性结构" 这件事呢? 我们已经看到, 一个线性空间最为重要的结构是向量加法和数乘. 因此, 我们希望一个线性映射可以保持这两个结构. 这就引出了下面的定义.
 
 #definition[
   假设 $U$ 和 $V$ 是两个线性空间. 一个从 $U$ 到 $V$ 的*线性映射* $phi$ 是一个映射 $phi:U->V$, 满足如下的条件:
@@ -678,12 +816,637 @@ _本书大部分时候都默认线性空间是有限维的; 不过, 如果一些
   (注意这里 $phi(u_1)$, $phi(u_2)$ 和 $phi(u)$ 都是 $V$ 中的向量.)
 ]
 
-最简单的线性映射就是不改变任何元素的*恒等映射* $id_V:V->V$. 它是从 $V$ 到 $V$ 自身的映射, 并保持每一个向量都不动: $id_V (v)=v$ 对任何 $v in V$ 都成立.
+有时, 从线性空间映射到自身的线性映射 $V->V$ 也被叫做 $V$ 上的*线性变换*.
+
+让我们先举一些线性映射的简单例子. 最简单的线性映射就是不改变任何元素的*恒等映射* $id_V:V->V$. 它是从 $V$ 到 $V$ 自身的线性映射, 并保持每一个向量都不动: $id_V (v)=v$ 对任何 $v in V$ 都成立.
+
+如果让每一个向量都扩大相同的倍数, 最后的结果就是整个空间都同等地扩大了一个倍数 (如同用放大镜来看这个空间); 这样的操作也不影响空间的线性结构. 因此, 对于任何实数 $alpha$, 映射 $mu_alpha:V->V$, $mu_alpha (v)=alpha v$ 也是线性映射; 这种映射被称为*数量映射*, 因为它的作用和 $alpha$ 的数乘是一样的.
+
+我们熟悉的许多平面上的变换都是线性变换. 例如: 关于一条过原点的直线对称; 关于原点对称; 关于原点旋转, 等等. 注意到这些变换都保持原点不动; 我们将在习题中看到, 一个线性映射必然将一个空间的零向量映到另一个空间的零向量, 因此, 一个到自身的线性变换一定保持零向量不动.
+
+=== 线性映射的矩阵表示
+
+我们知道, 如果给线性空间选定了一组基, 那么空间中的每一个向量可以唯一地写成基向量的线性组合.
+
+对于一个线性映射 $phi:U->V$, 这里 $U$ 是 $m$ 维空间而 $V$ 是 $n$ 维空间, 如果我们在 $U$ 中选定了一组基 $u_1,u_2,...,u_m$, 那么因为 $phi$ 保持线性结构, 我们只需要知道 $phi(u_1),phi(u_2),...,phi(u_m)$ 的值, 就可以线性组合出 $U$ 中每一个向量的映射值. 如果将 $phi(u_i)$ 记作 $w_i$, 我们就可以用一组 $V$ 中的向量 $mat(w_1, w_2, ..., w_m)$ 来表示 $phi$ 这个映射.
+
+现在, 如果给 $V$ 也选定一组基 $v_1,v_2,...,v_n$, 那么每一个 $w_i$ 都可以写成 $n$ 维列向量的形式: $w_i=vec(a_(1 i), a_(2 i), dots.v, a_(n i))$. 因此, 一组向量 $mat(w_1, w_2, ..., w_m)$ 就可以写成一个由实数构成的 *$n$ 行 $m$ 列矩阵*, 或者 *$n times m$ 矩阵*:
+
+$
+  mat(
+    a_(1 1), a_(1 2), dots.c, a_(1 m);
+    a_(2 1), a_(2 2), dots.c, a_(2 m);
+    dots.v, dots.v, dots.down, dots.v;
+    a_(n 1), a_(n 2), dots.c, a_(n m)
+  )
+$
+
+我们可以用这个矩阵来代表 $phi$ 这个映射; 因此, 它也被称为 $phi$ 在基 $u_1,...,u_m$ 和 $v_1,...,v_n$ 的*矩阵表示*, 记为 $[phi]$.
+
+单独一个矩阵通常用大写字母 (例如 $M$, $A$, 等等) 表示, 其中的元素用下标 (例如 $m_(i j)$) 表示, 下标的顺序和我们在上文写的相同. 由元素 $m_(i j)$ 构成的 $n times m$ 矩阵记作 $(m_(i j))_(n times m)$.
+
+特别地, 如果 $phi:V->V$ 是从 $V$ 到自身的线性变换, 这里 $V$ 是 $n$ 维空间, 那么 我们通常取 $u_1,u_2,...,u_m$ 和 $v_1,v_2,...,v_n$ 为同一组 $V$ 中的基. 这样得到的矩阵一定是一个 $n$ 行 $n$ 列的矩阵. 这样的矩阵也被叫做*方阵*.
+
+以上的逻辑过程有点长, 我们可以用一些例子来熟悉用矩阵来表示线性映射的含义.
+
+#example[
+  在下图左侧, 我们在平面上选定了一组基 $e_1,e_2$. 我们使用这组基下的坐标表示, 那么 $e_1=vec(1, 0)$, $e_2=vec(0, 1)$. 我们考虑一个旋转 $45 degree$ 的线性变换 $rho$.
+
+  #canvas(
+    {
+      import cetz.draw: *
+      for i in range(-3, 4) {
+        line((-3.5, i), (3.5, i), stroke: 0.5pt + gray)
+        line((i, -3.5), (i, 3.5), stroke: 0.5pt + gray)
+      }
+      group({
+        translate(x: 10)
+        for i in range(-3, 4) {
+          line((-3.5, i), (3.5, i), stroke: 0.2pt + gray)
+          line(
+            (i, -3.5),
+            (i, 3.5),
+            stroke: 0.2pt + gray,
+          )
+        }
+        group({
+          rotate(origin: (0, 0), z: 45deg)
+          for i in range(-3, 4) {
+            line(
+              (-3.5, i),
+              (3.5, i),
+              stroke: 0.7pt + blue.lighten(40%),
+            )
+            line(
+              (i, -3.5),
+              (i, 3.5),
+              stroke: 0.7pt + blue.lighten(40%),
+            )
+          }
+          arrowline(
+            (0, 0),
+            (1, 0),
+            label: $phi(e_1)$,
+            anchor: "west",
+            color: blue,
+          )
+          arrowline(
+            (0, 0),
+            (0, 1),
+            label: $phi(e_2)$,
+            anchor: "east",
+            color: blue,
+          )
+        })
+      })
+      arrowline(
+        (0, 0),
+        (1, 0),
+        label: $e_1$,
+        anchor: "north-west",
+      )
+      arrowline(
+        (0, 0),
+        (0, 1),
+        label: $e_2$,
+        anchor: "south-east",
+      )
+
+      arrowline((4, 0), (5, 0))
+    },
+    scale: 80%,
+    placement: auto,
+    caption: [旋转 $45 degree$],
+  )
+
+  在这个变换下, $e_1$ 变成了 $vec(sqrt(2)/2, sqrt(2)/2)$, $e_2$ 变成了 $vec(-sqrt(2)/2, sqrt(2)/2)$. 因此, 在 $e_1,e_2$ 这组基下, $rho$ 的矩阵表示是
+
+  $
+    mat(sqrt(2)/2, -sqrt(2)/2; sqrt(2)/2, sqrt(2)/2).
+  $
+]<eg:plane-rotation>
+
+#example[
+  我们再来看一个例子. 和上一个例子一样, 我们在平面上选定了一组基 $e_1,e_2$. 我们使用这组基下的坐标表示, 那么 $e_1=vec(1, 0)$, $e_2=vec(0, 1)$. 我们考虑把所有向量全部垂直地投影到 $e_1$ 所在直线上的线性映射 $pi$. 因此, $pi(vec(x, y))=vec(x, 0)$.
+
+  #canvas(
+    {
+      import cetz.draw: *
+      for i in range(-3, 4) {
+        line((-3.5, i), (3.5, i), stroke: 0.5pt + gray)
+        line((i, -3.5), (i, 3.5), stroke: 0.5pt + gray)
+      }
+      line((-3.5, 0), (3.5, 0), stroke: 0.7pt)
+      group({
+        for i in range(-3, 4) {
+          arrowline(
+            (i, 3.5),
+            (i, 0.2),
+            stroke: (dash: "dashed"),
+            color: blue.lighten(30%),
+          )
+          arrowline(
+            (i, -3.5),
+            (i, -0.2),
+            stroke: (dash: "dashed"),
+            color: blue.lighten(30%),
+          )
+        }
+      })
+      group({
+        translate(x: 9)
+        for i in range(-3, 4) {
+          line((-3.5, i), (3.5, i), stroke: 0.2pt + gray)
+          line(
+            (i, -3.5),
+            (i, 3.5),
+            stroke: 0.2pt + gray,
+          )
+        }
+        line(
+          (-3.5, 0),
+          (3.5, 0),
+          stroke: 0.7pt + blue.lighten(30%),
+        )
+        arrowline(
+          (0, 0),
+          (1, 0),
+          label: $phi(e_1)$,
+          anchor: "north-west",
+          color: blue,
+        )
+        content((0, 0), $phi(e_2)=0$, anchor: "south-east")
+        circle((0, 0), radius: (0.07, 0.07), fill: blue)
+      })
+      arrowline(
+        (0, 0),
+        (1, 0),
+        label: $e_1$,
+        anchor: "north-west",
+      )
+      arrowline(
+        (0, 0),
+        (0, 1),
+        label: $e_2$,
+        anchor: "south-east",
+      )
+
+      arrowline((4, 0), (5, 0))
+    },
+    scale: 80%,
+    caption: [垂直投影到 $x$ 轴],
+    // placement: auto,
+  )
+
+  读者可能会很奇怪: 在这个映射下, 平面被压缩成了一条直线, 那它的线性结构还能被保持吗? 答案是可以的; 这可以通过直接验证定义来说明, 当然我们仍然试图给出一个几何上的直观解释. 我们可以认为我们将网格 "压缩" 到了一条直线上; 原先每一条纵向的网格线都被压缩成了直线上的一个点. 因此, 网格的结构还在, 只不过我们已经看不见纵向的网格线了; 换句话说, 我们忽略了纵向的分量. 这种 "忽略一个方向" 的思想在以后会很有用.
+
+  在这个变换下, $e_1$ 保持不动, 即 $pi(vec(1, 0))=vec(1, 0)$; 而 $e_2$ 变成了 $0$. 因此, 在 $e_1,e_2$ 这组基下, $phi$ 的矩阵表示是
+
+  $
+    mat(1, 0; 0, 0).
+  $
+
+  当然, 我们一再强调, 平面上有很多组不同的基的选取; 比如, 我们选取另外一组基, $e'_1,e'_2$. 它们与原来的基 $e_1,e_2$ 的关系是 $e'_1=e_1$, $e'_2=e_2-e_1$.
+
+  #canvas(
+    {
+      import cetz.draw: *
+      for i in range(-3, 4) {
+        line((-3.5, i), (3.5, i), stroke: 0.5pt + gray)
+      }
+      for i in range(0, 7) {
+        line(
+          (-3.5, -2.5 + i),
+          (-2.5 + i, -3.5),
+          stroke: 0.5pt + gray,
+        )
+      }
+      for i in range(0, 6) {
+        line(
+          (3.5, 2.5 - i),
+          (2.5 - i, 3.5),
+          stroke: 0.5pt + gray,
+        )
+      }
+      line((-3.5, 0), (3.5, 0), stroke: 0.7pt)
+      group({
+        for i in range(-3, 4) {
+          arrowline(
+            (i, 3.5),
+            (i, 0.2),
+            stroke: (dash: "dashed"),
+            color: blue.lighten(30%),
+          )
+          arrowline(
+            (i, -3.5),
+            (i, -0.2),
+            stroke: (dash: "dashed"),
+            color: blue.lighten(30%),
+          )
+        }
+      })
+      group({
+        translate(x: 9)
+        for i in range(-3, 4) {
+          line((-3.5, i), (3.5, i), stroke: 0.5pt + gray)
+        }
+        for i in range(0, 7) {
+          line(
+            (-3.5, -2.5 + i),
+            (-2.5 + i, -3.5),
+            stroke: 0.5pt + gray,
+          )
+        }
+        for i in range(0, 6) {
+          line(
+            (3.5, 2.5 - i),
+            (2.5 - i, 3.5),
+            stroke: 0.5pt + gray,
+          )
+        }
+        line(
+          (-3.5, 0),
+          (3.5, 0),
+          stroke: 0.7pt + blue.lighten(30%),
+        )
+        arrowline(
+          (0, 0),
+          (1, 0),
+          label: $phi(e'_1)$,
+          anchor: "north-west",
+          color: blue,
+        )
+        arrowline(
+          (0, 0),
+          (-1, 0),
+          label: $phi(e'_2)$,
+          anchor: "south-east",
+          color: blue,
+        )
+        circle((0, 0), radius: (0.05, 0.05), fill: blue)
+      })
+      arrowline(
+        (0, 0),
+        (1, 0),
+        label: $e'_1$,
+        anchor: "north-west",
+      )
+      arrowline(
+        (0, 0),
+        (-1, 1),
+        label: $e'_2$,
+        anchor: "south-east",
+      )
+
+      arrowline((4, 0), (5, 0))
+    },
+    scale: 80%,
+    placement: auto,
+    caption: [另一组基下的视角],
+  )
+
+  在这一组新的基下, $pi(e'_1)=vec(1, 0)$, $pi(e'_2)=vec(-1, 0)$. #footnote[注意这里的坐标表示也是在新的基 $e'_1,e'_2$ 下的.] 因此, $phi$ 在 $e'_1,e'_2$ 这一组基下的矩阵表示是
+
+  $
+    mat(1, -1; 0, 0).
+  $
+
+  注意到, 在不同的基下, _同一个线性映射也会有不同的矩阵表示_. 像这样, 由同一个线性变换 $pi:V->V$ 出发, 选用 $V$ 中两组不同的基, 可以得到同一个线性映射在两组基下的两个不同的矩阵表示; 那么, 这两个矩阵被称为是*相似*的. 例如, $mat(1, 0; 0, 0)$ 和 $mat(1, -1; 0, 0)$ 就是相似的.
+]<eg:plane-ortho-proj>
+
+#example[
+  我们来看一个更加抽象一些的例子. 我们在@ex:fin-deg-poly 中证明了, 所有次数不超过 $d$ 的一元多项式构成一个 $d$ 维线性空间. 我们把这个空间记为 $P_d$. 我们考虑一个 $P_3->P_2$ 的线性映射 $dif/(dif x)$, 它把多项式 $f(x)=a_3 x^3+a_2 x^2+a_1 x+a_0$ 映射到 $dif/(dif x) f=3a_3 x^2+2a_2 x+a_1$ (也就是通常的求导操作).
+
+  根据求导法则, 我们可以验证 $dif/(dif x)$ 确实是一个线性映射. 我们现在给 $P_3$ 选定一组基 $1,x,x^2,x^3$, 给 $P_2$ 选定一组基 $1,x,x^2$, 那么 $dif/(dif x)$ 会把 $a_3 x^3+a_2 x^2+a_1 x+a_0=vec(a_0, a_1, a_2, a_3)$ 映射到 $3a_3 x^2+2a_2 x+a_1=vec(a_1, 2a_2, 3a_3)$. 因此可以计算得出
+
+  $
+    dif/(dif x) vec(1, 0, 0, 0)=vec(0, 0, 0); quad
+    dif/(dif x) vec(0, 1, 0, 0)=vec(1, 0, 0); quad
+    dif/(dif x) vec(0, 0, 1, 0)=vec(0, 2, 0); quad
+    dif/(dif x) vec(0, 0, 0, 1)=vec(0, 0, 3).
+  $
+
+  因此, 在这一组特定的基的选取下, 求导运算符 $dif/(dif x)$ 的矩阵表示是
+
+  $
+    mat(0, 1, 0, 0; 0, 0, 2, 0; 0, 0, 0, 3).
+  $
+]<eg:poly-lin-map>
+
+一个特殊的矩阵是*恒等矩阵*, 它是恒等变换 $id_V$ 的矩阵表示. 在任何一组基下, $id_V$ 都把 $vec(1,0,dots.v,0)$ 映射到它自己, 等等; 因此, $id_V$ 的矩阵表示为
+
+$
+  mat(1,0,0,dots.c,0;0,1,0,dots.c,0;0,0,1,dots.c,0;dots.v,dots.v,dots.v,dots.down,dots.v;0,0,0,dots.v,1).
+$
+
+如果 $dim V=n$, 那么这是一个 $n times n$ 方阵, 通常记为 $I_n$ 或简记为 $I$.
+
+更一般地, 考虑 "放大变换" $mu_alpha (v)=alpha v$ 的矩阵表示. 在任何一组基下, $mu_alpha$ 都把 $vec(1,0,dots.v,0)$ 映射到 $vec(alpha,0,dots.v,0)$, 等等; 因此, $mu_alpha$ 的矩阵表示为
+
+$
+  mat(alpha,0,0,dots.c,0;0,alpha,0,dots.c,0;0,0,alpha,dots.c,0;dots.v,dots.v,dots.v,dots.down,dots.v;0,0,0,dots.v,alpha).
+$
+
+像这样, 只有对角线上的数字非零且对角线上的数字全部相等的矩阵叫做*数量矩阵*, 因为它们对应的线性变换和数乘的作用是一样的.
+
+使用坐标表示和矩阵表示可以很方便地计算一个线性映射作用在一个向量上的结果. 假设 $U$ 和 $V$ 上选定一组基 (从而我们可以使用向量的坐标表示和线性映射的矩阵表示), $phi:U->V$ 是线性映射, 矩阵表示为
+
+$
+  mat(
+    a_(1 1), a_(1 2), dots.c, a_(1 m);
+    a_(2 1), a_(2 2), dots.c, a_(2 m);
+    dots.v, dots.v, dots.down, dots.v;
+    a_(n 1), a_(n 2), dots.c, a_(n m)
+  ).
+$
+
+我们想要计算一个向量在 $phi$ 下的值, $phi(vec(x_1, x_2, dots.v, x_m))$. 第一步是将 $vec(x_1, x_2, dots.v, x_m)$ 写成基向量的线性组合:
+
+$
+  vec(x_1, x_2, dots.v, x_m)=x_1 vec(1, 0, dots.v, 0)+x_2 vec(0, 1, dots.v, 0)+...+x_m vec(0, 0, dots.v, 1).
+$
+
+接下来, 我们用线性映射的性质, 分别计算其中的每一项然后相加:
+
+$
+  phi(vec(x_1, x_2, dots.v, x_m))=&phi(x_1 vec(1, 0, dots.v, 0)+x_2 vec(0, 1, dots.v, 0)+...+x_m vec(0, 0, dots.v, 1))\
+  =&phi(x_1 vec(1, 0, dots.v, 0))+phi(x_2 vec(0, 1, dots.v, 0))+...+phi(x_m vec(0, 0, dots.v, 1))\
+  =&x_1 phi(vec(1, 0, dots.v, 0))+x_2 phi(vec(0, 1, dots.v, 0))+...+x_m phi(vec(0, 0, dots.v, 1)).
+$
+
+根据矩阵表示的定义, 我们已经知道 $phi(vec(1,0,dots.v,0))=vec(a_(1 1),a_(2 1),dots.v,a_(n 1))$, 等等. 带入就可以得到
+
+$
+  phi(vec(x_1, x_2, dots.v, x_m))=&x_1 phi(vec(1, 0, dots.v, 0))+x_2 phi(vec(0, 1, dots.v, 0))+...+x_m phi(vec(0, 0, dots.v, 1))\
+  =&x_1 vec(a_(1 1),a_(2 1),dots.v,a_(n 1))+x_2 vec(a_(1 2),a_(2 2),dots.v,a_(n 2))+...+x_m vec(a_(1 m),a_(2 m),dots.v,a_(n m))\
+  =&vec(
+    x_1 a_(1 1)+x_2 a_(1 2)+...+x_m a_(1 m),
+    x_1 a_(2 1)+x_2 a_(2 2)+...+x_m a_(2 m),
+    dots.v,
+    x_1 a_(n 1)+x_2 a_(n 2)+...+x_m a_(n m)
+  ).
+$
+
+当使用矩阵表示和坐标表示时, 我们经常将 $phi(v)$ 写成矩阵和向量相乘的形式#footnote[虽然这里不是乘法运算, 我们只是使用乘法的记号.]. 因此, 上面的推导可以总结为:
+
+$
+  mat(
+    a_(1 1), a_(1 2), dots.c, a_(1 m);
+    a_(2 1), a_(2 2), dots.c, a_(2 m);
+    dots.v, dots.v, dots.down, dots.v;
+    a_(n 1), a_(n 2), dots.c, a_(n m)
+  ) dot vec(x_1,x_2,dots.v,x_m)=vec(x_1 a_(1 1)+x_2 a_(1 2)+...+x_m a_(1 m),x_1 a_(2 1)+x_2 a_(2 2)+...+x_m a_(2 m),dots.v,x_1 a_(m 1)+x_2 a_(m 2)+...+x_m a_(n m)).
+$
+
+也就是说, 为了得到结果的第 $i$ 个数, 我们将矩阵的第 $i$ 行取出来, 将其中的 $m$ 个数字和 $x_1,x_2,...,x_m$ 分别相乘并求和.
+
+=== 线性映射的复合, 数乘与加法
+
+通常映射或者变换都不是单独出现的. 我们需要一个接一个地应用许多变换, 例如先旋转再缩放, 先平移再对称, 等等. 因此, 很自然地, 我们会考虑许多线性映射的复合.
+
+假设 $phi:U->V$ 和 $psi:V->W$ 是两个线性映射. 我们知道, 线性映射是保持线性结构的映射; 因此, 自然地, 如果我们先用 $phi$ 从 $U$ 映射到 $V$, 再用 $psi$ 从 $V$ 映射到 $W$, 那么每一步都应该保持了线性结构, 所以它们的*复合*, 也就是先 $phi$ 再 $psi$, 也应该是线性映射. $phi$ 和 $psi$ 的复合记为 $psi compose phi$, 定义为 $psi compose phi:U->W$, $(psi compose phi)(u)=psi(phi(u))$. #footnote[注意这里书写的顺序和映射的顺序是反过来的.]
+
+#example[
+  我们考虑两个平面上的线性变换: $phi$ 是旋转 $90 degree$; $psi$ 是关于 $x$ 轴对称.
+
+  #canvas(
+    {
+      import cetz.draw: *
+      group({
+        content((-1, 0.5), $phi:$)
+        arrowline((0, 0), (1, 0), label: $e_1$, anchor: "north-west", color: blue)
+        arrowline((0, 0), (0, 1), label: $e_2$, anchor: "south-east", color: blue)
+        arrowline((2, 0.5), (3, 0.5))
+        arrowline((5, 0), (5, 1), label: $e_1$, anchor: "south-west", color: blue)
+        arrowline((5, 0), (4, 0), label: $e_2$, anchor: "north-east", color: blue)
+      })
+      group({
+        translate(y: -2)
+        content((-1, 0.5), $psi:$)
+        arrowline((0, 0), (1, 0), label: $e_1$, anchor: "north-west", color: blue)
+        arrowline((0, 0), (0, 1), label: $e_2$, anchor: "south-east", color: blue)
+        arrowline((2, 0.5), (3, 0.5))
+        arrowline((4, 1), (5, 1), label: $e_1$, anchor: "south-west", color: blue)
+        arrowline((4, 1), (4, 0), label: $e_2$, anchor: "north-east", color: blue)
+      })
+    },
+    caption: [两个线性变换的图示]
+  )
+  如果选定如图所示的 $e_1,e_2$ 作为基, 用矩阵写出来, 那么 $[phi]=mat(0,-1;1,0)$, $[psi]=mat(1,0;0,-1)$.
+
+  如果我们先做 $phi$, 再做 $psi$, 也就是 $psi compose phi$, 那么就会得到下面的线性映射:
+
+  #canvas(
+    {
+      arrowline((0, 0), (1, 0), label: $e_1$, anchor: "north-west", color: blue)
+      arrowline((0, 0), (0, 1), label: $e_2$, anchor: "south-east", color: blue)
+      arrowline((2, 0.5), (3, 0.5))
+      arrowline((5, 0), (5, 1), label: $e_1$, anchor: "south-west", color: blue)
+      arrowline((5, 0), (4, 0), label: $e_2$, anchor: "north-east", color: blue)
+      arrowline((6, 0.5), (7, 0.5))
+      arrowline((9, 1), (9, 0), label: $e_1$, anchor: "north-west", color: blue)
+      arrowline((9, 1), (8, 1), label: $e_2$, anchor: "south-east", color: blue)
+      cetz.draw.content((2.5, 1), $phi$)
+      cetz.draw.content((6.5, 1), $psi$)
+    },
+    caption: [$psi compose phi$ 的图示]
+  )
+
+  因此, $psi compose phi$ 是关于倾斜 $135 degree$ 直线的反射. 用矩阵写出来, $[psi compose phi]=mat(0,-1;-1,0)$.
+  
+  如果我们先做 $psi$, 再做 $phi$, 也就是 $phi compose psi$, 那么就会得到下面的线性映射:
+  
+  #canvas(
+    {
+      arrowline((0, 0), (1, 0), label: $e_1$, anchor: "north-west", color: blue)
+      arrowline((0, 0), (0, 1), label: $e_2$, anchor: "south-east", color: blue)
+      arrowline((2, 0.5), (3, 0.5))
+      arrowline((4, 1), (5, 1), label: $e_1$, anchor: "south-west", color: blue)
+      arrowline((4, 1), (4, 0), label: $e_2$, anchor: "north-east", color: blue)
+      arrowline((6, 0.5), (7, 0.5))
+      arrowline((8, 0), (9, 0), label: $e_2$, anchor: "north-west", color: blue)
+      arrowline((8, 0), (8, 1), label: $e_1$, anchor: "south-east", color: blue)
+      cetz.draw.content((2.5, 1), $psi$)
+      cetz.draw.content((6.5, 1), $phi$)
+    },
+    caption: [$psi compose phi$ 的图示]
+  )
+
+  因此, $phi compose psi$ 是关于倾斜 $45 degree$ 直线的反射. 用矩阵写出来, $[phi compose psi]=mat(0,1;1,0)$.
+]<eg:plane-lin-map-comp>
+
+上面这个例子说明, _复合的顺序是重要的_; 调换复合的顺序会产生截然不同的结果.
+
+在复合操作里, 恒等变换占有特殊的地位. 如果 $phi:U->V$ 是任何一个线性映射, 那么 $phi$ 与 $V$ 上的恒等变换 $id_V:V->V$ 的复合还是 $phi$, 因为 $id_V$ 没有改变任何东西. 写成符号, 也就是: $id_V compose phi=phi$. 类似地, 如果 $id_U:U->U$ 是 $U$ 上的恒等变换, 那么 $phi compose id_U=phi$.
+
+我们知道矩阵表示是一个简化描述与计算的方式. 那么, 如何用矩阵表示计算线性映射的复合呢?
+
+假设 $U$, $V$, $W$ 上分别选定了一组基, $phi:U->V$, $psi:V->W$ 的矩阵表示分别为 $[phi]=(a_(i j))_(n times m)$ 和 $[psi]=(b_(i j))_(k times n)$, 这里 $m$, $n$, $k$ 分别是 $U$, $V$, $W$ 的维数. 我们来研究如何计算 $[psi compose phi]$ 的第1列.
+
+我们知道, 矩阵的第1列就是 在它对应的线性变换下, $vec(1,0,dots.v,0)$ 的值是多少. 为了知道这一点, 我们分两步来分析: 第一步, 在 $phi$ 的作用下, $vec(1,0,dots.v,0)$ 变为 $[phi]$ 的第1列. 第二步, 对第一步的结果应用映射 $psi$. 我们知道, 为了得到一个向量 $v in V$ 在映射 $psi$ 下的结果的第 $i$ 个数 (也就是坐标表示中第 $i$ 行的数), 我们将 $[psi]$ 的第 $i$ 行取出来, 将其中的 $n$ 个数与 $v$ 的坐标表示中的 $n$ 个数分别相乘并求和. 在这里, $v$ 正是 $[phi]$ 的第1列. 因此, 我们可以这样得到 $[psi compose phi]$ 位于第1列第 $i$ 行的数: 将 $[phi]$ 的第1列和 $[psi]$ 的第 $i$ 行取出, 它们各含有 $n$ 个数; 将它们对应相乘并求和即可.
+
+我们可以类似地给出 $[psi compose phi]$ 第 $y$ 行 $x$ 列的元素的计算方法:
+
+$
+  [psi compose phi]_(y x)=b_(y 1) a_(1 x)+b_(y 2) a_(2 x)+...+b_(y n) a_(n 1),
+$
+
+也就是说, 将 $[phi]$ 的第 $x$ 列取出来, 将 $[psi]$ 的第 $y$ 行取出来, 然后将它们各含的 $n$ 个数对应乘起来并相加.
+
+像这样使用两个矩阵, 经过运算得到的新矩阵, 称为*矩阵乘法*#footnote[同样的, 我们只是使用乘法的记号, 但是这并不是乘法; 本质上这还是线性映射的复合]. 因此, 我们也可以写 $[psi compose phi]=[psi] dot [phi]$.
+
+#example[
+  我们用矩阵表示来计算@eg:plane-lin-map-comp 中两个映射的复合. 回忆 $[phi]=mat(0,-1;1,0)$, $[psi]=mat(1,0;0,-1)$. 我们计算 $[psi compose phi]$ 的第一行第一列的元素. 取出 $[phi]$ 的第一列: $mat(0;1)$ 和 $[psi]$ 的第一行: $mat(1,0)$, 将它们的数对应相乘并求和: $0 dot 1+1 dot 0=0$. 因此, $[psi compose phi]$ 的第一行第一列是 $0$. 类似计算剩下的数, 我们得到
+
+  $
+    [psi compose phi]=mat(0,-1;-1,0),
+  $
+
+  和我们在@eg:plane-lin-map-comp 中得到的吻合.
+]
+
+本质上, 对两个矩阵算乘法就是对它们所代表的线性映射做复合. 因此,
+
++ 显然我们只能对 $U->V$ 和 $V->W$ 的两个映射做复合, 所以我们只能对大小为 $k times n$ 和大小为 $n times m$ 的两个矩阵做乘法.
+
++ 函数复合是满足结合律的; 如果有三个函数 $f$, $g$, $h$, 那么计算 $f(g(h(x)))$ 时, 先算哪个函数并不重要. 因此, 相应地, 矩阵乘法也满足结合律.
+
++ 函数复合是_不满足交换律的_, 正如我们在@eg:plane-lin-map-comp 中看到的一样. 因此, 矩阵乘法_不满足交换律_.
+
++ 恒等矩阵 $I$ 是一个特殊的矩阵; 它代表的是线性空间上的恒等变换. 因此, 对于任何矩阵 $A$, $I dot A=A$, 且 $A dot I=A$. #footnote[这里需要选取一个合适大小的 $I$, 来保证我们确实可以做乘法.]\
+
+线性映射的复合讨论的是线性映射一个接一个地作用在空间上的结果. 现在假设 $phi_1,phi_2:U->V$ 是两个线性映射, 我们想要考虑它们同时作用在 $U$ 上的结果. 因此, 它们的效果应该是叠加的, 也就是说, 把 $u$ 映射到 $phi_1 (u)+phi_2 (u)$. 像这样叠加两个线性映射, 得到的线性映射称为两个线性映射的*和* $phi_1+phi_2$. 用符号将定义写出来, 也就是 $(phi_1+phi_2)(u)=phi_1 (u)+phi_2 (u)$. 容易验证, 像这样定义出来的映射也是线性映射.
+
+自然地, 我们可以将一个线性映射 $phi:U->V$ 和自己叠加, 例如 $phi+phi$, 得到的线性映射就是将 $phi$ 的效果翻倍: $(phi+phi)(u)=2 dot phi(u)$. 因此, 我们也可以很自然地考虑线性映射的数乘. 假设 $alpha$ 是一个实数, 那么 $alpha phi:U->V$ 是一个 "将 $phi$ 的效果变为 $alpha$ 倍" 的线性映射: $(alpha phi)(u)=alpha dot phi(u)$.
+
+读者可能会觉得很熟悉: 我们可以对线性映射做加法和数乘 -- 这部就是向量的两个基本性质吗? 答案是: 是的! 所有从 $U$ 到 $V$ 的线性映射在上面所述的加法和数乘下, 可以构成一个线性空间, 一般记为 $Hom(U,V)$. 这个定义可能现在看来比较抽象, 读者可以仔细体会一下背后的想法; 不过我们暂时用不到它, 它的重要性会在之后展现出来.
+
+我们简要地介绍线性映射的加法和数乘对应的矩阵上的操作. 假设 $phi_1,phi_2:U->V$ 是线性映射, $alpha$ 是实数. 那么 $phi_1$, $phi_2$, $phi_1+phi_2$ 和 $alpha phi_1$ 的矩阵表示的大小都是一样的 (因为它们都是 $U->V$ 的映射). $phi_1+phi_2$ 的矩阵表示就是将 $[phi_1]$ 和 $[phi_2]$ 对应位置的数相加: $[phi_1+phi_2]_(i j)=[phi_1]_(i j)+[phi_2]_(i j)$. $alpha phi_1$ 的矩阵表示则就是将 $[phi_1]$ 中的每个数都乘以 $alpha$: $[alpha phi_1]_(i j)=alpha [phi_1]_(i j)$.
+
+=== 逆映射与同构
+
+我们已经见过了许多线性映射的例子. 读者可能注意到一些映射和另一些映射不太一样. 我们来看两个例子: 一个是@eg:plane-rotation, 平面上旋转 $45 degree$ 的映射, 我们记作 $rho$; 另一个是@eg:plane-ortho-proj 中的投影映射, 将每个点都垂直投影到 $x$ 轴上, 我们记作 $pi$. 前者将平面映射到了平面, 而后者将整个平面压缩成了一条线.
+
+它们最直观的区别是: 前者是一个双射, 而后者不是. 我们可以通过反向旋转 $45 degree$ 来抵消 $rho$ 的作用, 但是我们没有办法从一条直线 "变回" 一个平面来抵消 $pi$ 的作用. 因此, _可逆性_是线性映射的一个重要性质.
+
+假设 $phi:U->V$ 是一个线性映射. 直观上来说, 如果 $psi:V->U$ 可以在复合 $phi$ 之后 "抵消 $phi$ 的作用", 我们就称 $psi$ 是 $phi$ 的逆映射. 但是我们知道, 映射的顺序很重要; 先作用 $phi$ 还是先作用 $psi$ 是有本质区别的. 因此, 我们要求无论以什么顺序复合, $psi$ 都要抵消 $phi$. 也就是说, 下面的两个映射
+
+$
+  psi compose phi: U->U, quad phi compose psi: V->V
+$
+
+都是恒等映射, 即
+
+$
+  psi compose phi=id_U, quad phi compose psi=id_V.
+$
+
+如果 $phi$ 和 $psi$ 满足上面这两条要求, 我们就称 $psi$ 是 $phi$ 的*逆映射*, 同时 $phi$ 也是 $psi$ 的逆映射.
+
+如果我们使用矩阵表示, 那么 $[psi]$ 被称为 $[phi]$ 的*逆矩阵*; 同时 $[phi]$ 是 $[psi]$ 的逆矩阵.
+
+逆映射不总是存在的. 例如, 旋转 $45 degree$ 的映射 $rho$ 就有一个逆映射, 也就是反方向旋转 $45 degree$. 但是投影映射 $pi$ 就没有逆映射. 那么, 什么样的映射存在逆映射呢?
+
+假设 $phi:U->V$ 是线性映射, 而且有逆映射 $psi$. 首先, $phi$ 应该是单射. 否则, 如果 $phi(u)=phi(v)$ 对于 $u!=v$ 成立, 那么 $psi(phi(u))=psi(phi(v))$. 但是 $psi(phi(u))=u$, $psi(phi(v))=v$, 矛盾! 其次, $phi$ 还应该是满射, 因为对 $V$ 中的每一个向量 $w$, $phi$ 都能取到 $w$: $phi(psi(w))=w$. 所以, $phi$ 应该是一个双射, 也就是说, $phi$ 是 $U$ 到 $V$ 的一一对应.
+
+反过来, 如果 $phi:U->V$ 是双射, 我们就可以取它的反函数 $phi^(-1)$. 也就是说, 对每一个 $v in V$, 因为 $phi$ 是满射, 都存在一个 $u in U$ 满足 $phi(u)=v$; 又因为 $phi$ 是单射, 这样的 $u$ 是唯一的, 所以我们可以定义反函数 $phi^(-1)$. 很容易验证 $phi^(-1)$ 就是 $phi$ 的一个逆映射. (注意, 这里要验证 $phi^(-1)$ 确实是一个线性映射; 我们将在习题中验证这一点.) 因此, 一个线性映射存在逆映射, 当且仅当它是双射.
+
+如果一个线性映射 $phi:U->V$ 是双射, 我们称 $phi$ 是从 $U$ 到 $V$ 的*同构*, 而空间 $U$ 和 $V$ 是*同构的*. 因此,
+
+#proposition[
+  一个线性映射存在逆映射, 当且仅当它是一个同构.
+]
+
+顾名思义, 同构的意思就是 "结构相同"; 同构的空间拥有相同的结构. 这也很好理解: $phi$ 是一个双射, 也就是说, $phi$ 是一一对应; 而且 $phi$ 是线性映射, 所以 $phi$ 保持了线性结构. 所以, $U$ 中的向量可以以一种保持线性结构的方式与 $V$ 中的向量一一对应起来, 它们自然拥有相同的结构. 某种程度上来说, 同构的空间看起来就是一样的; 从代数结构的角度来看, 我们无法 "分辨" 同构的空间.
+
+事实上, 对于给定的非负整数 $d$, 所有 $d$ 维空间 "看起来都是一样的":
+
+#theorem[
+  所有 $d$ 维线性空间两两同构.
+]
+
+#proof[
+  假设 $U$ 和 $V$ 是 $d$ 维空间, 因此, $U$ 有一组 $d$ 个向量构成的基 $u_1,u_2,...,u_d$, $V$ 有一组 $d$ 个向量构成的基 $v_1,v_2,...,v_d$.
+  
+  我们现在构造线性映射 $phi:U->V$ 和 $psi:V->U$ 如下:
+  
+  $
+    phi(u_1)=v_1,phi(u_2)=v_2,...,phi(u_d)=v_d;\
+    psi(v_1)=u_1,psi(v_2)=u_2,...,psi(v_d)=u_d.
+  $
+  
+  对于其它的向量, 因为它们都可以唯一地写成基向量的线性组合, 我们可以如下进行*线性延拓*:
+
+  $
+    phi(alpha_1 u_1+alpha_2 u_2+...+alpha_d u_d)=&alpha_1 phi(u_1)+alpha_2 phi(u_2)+...+alpha_d phi(u_d)\
+    =&alpha_1 v_1+alpha_2 v_2+...+alpha_d v_d,\
+    psi(beta_1 v_1+beta_2 v_2+...+beta_d v_d)=&beta_1 psi(v_1)+beta_2 psi(v_2)+...+beta_d psi(v_d)\
+    =&beta_1 u_1+beta_2 u_2+...+beta_d u_d.
+  $
+
+  因此, 我们就定义出了这两个线性映射, 而且很容易验证 $psi compose phi=id_U$, $phi compose psi=id_V$; 因此, $phi$ 是 $U$ 到 $V$ 的同构.
+]
+
+这也是为什么我们可以说 "1维空间是一条直线", 或者 "2维空间是一个平面"; 并不是因为所有的2维空间都是几何上所说的平面, 而是因为所有2维空间的线性结构都和平面的线性结构相同.
 
 #exercise-section
+
+#exercise[
+  证明: 一个线性映射必然将一个空间的零向量映到另一个空间的零向量.
+]
 
 #exercise[
   + 假设 $phi:U->V$ 是线性映射. 证明: 对于任意的 $u_1,u_2 in U$ 和实数 $alpha_1,alpha_2$, $phi(alpha_1 u_1+alpha_2 u_2)=alpha_1 phi(u_1)+alpha_2 phi(u_2)$.
 
   + 反过来, 假设 $phi:U->V$ 是一个映射, 满足对于任意的 $u_1,u_2 in U$ 和实数 $alpha_1,alpha_2$ 都成立 $phi(alpha_1 u_1+alpha_2 u_2)=alpha_1 phi(u_1)+alpha_2 phi(u_2)$, 那么 $phi$ 是线性映射.
+]<ex:lin-map-alt-def>
+
+#exercise[
+  证明 $mu_alpha:V->V$, $mu_alpha (v)=alpha v$ 是线性映射.
+]
+
+#exercise[
+  证明如下的*线性延拓*性质: 假设 $U$ 和 $V$ 是线性空间, $u_1,u_2,...,u_m$ 是 $U$ 的一组基, $v_1,v_2,...,v_m$ 是 $V$ 中任意的一些向量. 那么存在唯一的线性映射 $phi:U->V$, 满足 $phi(u_1)=v_1,phi(u_2)=v_2,...,phi(u_m)=v_m$. (提示: $U$ 中每一个向量都可以唯一地写成基向量的线性组合; 我们已经知道 $phi$ 在基向量上的值, 根据线性映射的定义来对其他的向量定义 $phi$.)
+]
+
+#exercise[
+  仿照@eg:plane-rotation, 在同样的一组基下, 写出平面上旋转角度 $alpha$ 的线性变换的矩阵表示. 你需要使用三角函数.
+]
+
+#exercise[
+  在@eg:poly-lin-map 中, 我们选取了基 $1,x,x^2,x^3$ 和 $1,x,x^2$. 在这个特定的情况下, 这实际上不是最好的一组基.
+
+  如果我们注意Taylor展开的形式:
+
+  $
+    f(x)=sum_(n=0)^(+oo) x^n/n! dot f^((n)) (0)
+  $
+
+  应该可以注意到, Taylor展开使用的是形如这样的一组基: $1,x,x^2/2!,x^3/3!,...,x^n/n!$.
+
+  仿照@eg:poly-lin-map, 但是对 $P_3$ 使用基 $1,x,x^2/2!,x^3/3!$, 对 $P_2$ 使用基 $1,x,x^2/2!$, 写出求导算符 $dif/(dif x)$ 在这组基下的矩阵表示. 你应该能注意到它的形式变简单了.
+
+  类似地, 我们可以对更高次的多项式类似地定义 $dif/(dif x):P_(n+1)->P_n$. 对两个空间利用形如 $1,x,x^2,...,x^n$ 的一组基, 写出 $dif/(dif x)$ 的矩阵表示. 类似地, 对两个空间使用形如 $1,x,x^2/2!,x^3/3!,...,x^n/n!$ 的基, 写出 $dif/(dif x)$ 的矩阵表示; 这个矩阵比上一个的形式简单很多.
+
+  因此, 有时选择一组合适的基可以大大简化问题.
+]
+
+#exercise[
+  + 假设 $phi:U->V$ 和 $psi:V->W$ 都是线性映射. 通过验证线性映射的定义, 或者使用@ex:lin-map-alt-def, 证明 $psi compose phi:U->W$ 是线性映射.
+
+  + 假设 $phi_1,phi_2:U->V$ 是两个线性映射. 证明 $phi_1+phi_2:U->V$ 是线性映射.
+  
+  + 假设 $phi:U->V$ 是线性映射, $alpha$ 是实数. 证明 $alpha phi:U->V$ 是线性映射.
+]
+
+#exercise[
+  假设 $mu_alpha:V->V$, $mu_alpha (v)=alpha v$ 是数量映射, $id_V:V->V$ 是恒等映射. 证明 $mu_alpha = alpha id_V$.
+]
+
+#exercise[
+  验证 $U->V$ 的所有线性映射确实构成一个线性空间.
+]
+
+#exercise[
+  假设 $phi:U->V$ 是一个线性映射, 而且 $phi$ 是双射. 证明: $phi$ 的反函数, $phi^(-1)$, 也是线性映射. (提示: 可以使用 $phi$ 是单射的性质, 来证明, 例如, $phi^(-1) (v_1+v_2)$ 必须等于 $phi^(-1) (v_1)+phi^(-1) (v_2)$.)
 ]

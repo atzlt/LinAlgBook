@@ -1,17 +1,17 @@
 #import "@preview/ctyp:0.3.0": ctyp
 #import "@preview/hydra:0.6.2": hydra
+#import "@preview/equate:0.3.2": equate
 #import "@preview/i-figured:0.2.4"
 #import "prelude.typ": *
 
 #let (ctypset, cjk) = ctyp(
-  fontset-cjk: "source",
+  fontset-cjk: "noto",
   font-cjk-map: (
     strong: (cjk: "hei:bold", latin: "sans"),
-    emph: (cjk: "song:underline", latin: "serif")
   ),
   font-latin: (
     serif: "TeX Gyre Pagella",
-    sans: "Cabin",
+    sans: "Noto Sans",
   ),
   heading-numbering: (
     (
@@ -44,9 +44,10 @@
 #show: show-example
 #show: show-exercise
 
+#show: equate.with(breakable: true)
 #show math.equation: set text(font: (
   "TeX Gyre Pagella Math",
-  "FandolSong",
+  "Noto Serif",
 ))
 
 #show heading.where(level: 2): it => block(fill: blue.transparentize(90%), inset: 5pt, it)
