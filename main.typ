@@ -1,6 +1,7 @@
 #import "@preview/ctyp:0.3.0": ctyp
 #import "@preview/hydra:0.6.2": hydra
 #import "@preview/equate:0.3.2": equate
+#import "@preview/itemize:0.2.0" as el
 #import "@preview/i-figured:0.2.4"
 #import "prelude.typ": *
 
@@ -23,8 +24,12 @@
 )
 #show: ctypset
 
+#set enum(numbering: "1)")
+#show: el.default-enum-list
+
 #show heading: i-figured.reset-counters
 #show figure: i-figured.show-figure.with(level: 2)
+
 
 #set page(numbering: "1", header: context {
   set text(0.8em)
@@ -50,11 +55,13 @@
   "Noto Serif",
 ))
 
-#show heading.where(level: 2): it => block(fill: blue.transparentize(90%), inset: 5pt, it)
-#show heading.where(level: 3): it => block(stroke: (bottom: blue + 1pt), inset: (bottom: 5pt), text(fill: blue, it))
+#show heading.where(level: 1): it => pagebreak(weak: true) + text(size: 1.25em, it)
+#show heading.where(level: 2): it => v(1.5em) + text(size: 1.1em, it)
+#show heading.where(level: 3): it => v(1em) + block(stroke: (bottom: 0.5pt), inset: (bottom: 5pt), it)
 
-#outline()
+#show: show-parts
+#outline(target: parts-and-headings)
 
-#pagebreak()
-
-#include "./parts/part1.typ"
+#part[线性结构]
+#include "./chapters/ch1.typ"
+#include "./chapters/ch2.typ"

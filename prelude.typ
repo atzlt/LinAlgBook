@@ -1,14 +1,23 @@
-#import "@preview/theorion:0.4.1": *
+#import "@preview/theorion:0.5.0": *
 #import cosmos.rainbow: *
 #import "@preview/cetz:0.4.2" as cetz
 
 #import "shorthand.typ": *
 
+#let show-ref(it) = {
+  show ref: it => if query(it.target).len() == 0 {
+    return text(fill: red, "<未找到引用" + str(it.target) + ">")
+  } else {
+    it
+  }
+  it
+}
+
 // Drawing utilities
 
 #let arrowline(..args, color: black, label: none, anchor: none) = {
   cetz.draw.set-style(
-    mark: (end: (symbol: ")>", fill: color, stroke: (dash: "solid"))),
+    mark: (end: (symbol: ")>", fill: color, stroke: (dash: "solid", color: color))),
     stroke: color,
     content: (frame: "rect", stroke: none, padding: .1)
   )
@@ -80,6 +89,71 @@
   inherited-levels: 2,
   render: render-fn-simple,
 )
+
+// Part Heading
+
+// author: tinger
+
+#let part = figure.with(
+  kind: "part",
+  // same as heading
+  numbering: "一",
+  // this cannot use auto to translate this automatically as headings can, auto also means something different for figures
+  supplement: "Part",
+  // empty caption required to be included in outline
+  caption: [],
+)
+
+#let show-parts(it) = {
+  // emulate element function by creating show rule
+  show figure.where(kind: "part"): it => {
+    pagebreak(weak: true);
+    v(30%);
+    align(
+      center,
+      text(2.5em)[*第#it.counter.display("一")部分*\ #it.body]
+    )
+    pagebreak(weak: true);
+  }
+  
+  // no access to element in outline(indent: it => ...), so we must do indentation in here instead of outline
+  show outline.entry: it => {
+    if it.element.func() == figure {
+      // we're configuring part printing here, effectively recreating the default show impl with slight tweaks
+      let res = link(it.element.location(), 
+        // we must recreate part of the show rule from above once again
+        if it.element.numbering != none {
+          numbering("第一部分", ..it.element.counter.at(it.element.location()))
+        } + sym.space.quad + it.element.body
+      )
+  
+      if it.fill != none {
+        res += [ ] + box(width: 1fr, it.fill) + [ ]
+      } else {
+        res += h(1fr)
+      }
+  
+      res += link(it.element.location(), it.page())
+      strong(res)
+    } else {
+      // we're doing indenting here
+      h(1em * it.level) + it
+      v(-1.4em)
+    }
+  }
+  it
+}
+
+// new target selector for default outline
+#let parts-and-headings = figure.where(kind: "part", outlined: true).or(heading.where(outlined: true))
+
 // Misc
 
+#let hard-exercise(level: 1, ..args) = exercise(title: "★" * level, ..args)
+
 #let exercise-section = heading([习题], level: 3, numbering: none, outlined: false)
+
+#let supp-exercise-section = context {
+  counter(heading).step(level: 2)
+  heading([补充习题], level: 2, numbering: none)
+}
