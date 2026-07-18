@@ -1,6 +1,7 @@
 #import "@preview/theorion:0.5.0": *
 #import cosmos.rainbow: *
 #import "@preview/cetz:0.4.2" as cetz
+#import "@preview/fletcher:0.5.8": diagram, node, edge
 
 #import "shorthand.typ": *
 
@@ -25,6 +26,9 @@
   if label != none {
     cetz.draw.content("_line.end", label, anchor: anchor)
   }
+  cetz.draw.set-style(
+    mark: (end: none),
+  )
 }
 
 #let canvas(it, ..args, scale: 100%) = figure(cetz.canvas(it, length: 28.35pt * scale), ..args)

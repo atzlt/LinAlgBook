@@ -6,9 +6,9 @@
 #import "prelude.typ": *
 
 #let (ctypset, cjk) = ctyp(
-  fontset-cjk: "noto",
+  fontset-cjk: "fandol",
   font-cjk-map: (
-    strong: (cjk: "hei:bold", latin: "sans"),
+    strong: (cjk: "hei:bold", latin: "serif"),
   ),
   font-latin: (
     serif: "TeX Gyre Pagella",
@@ -31,15 +31,18 @@
 #show figure: i-figured.show-figure.with(level: 2)
 
 
-#set page(numbering: "1", header: context {
+#set page(
+  paper: "a5",
+  numbering: "1",
+  header: context {
   set text(0.8em)
   hydra(1) + h(1fr) + hydra(2) + line(length: 100%, stroke: 0.5pt)
 })
 
-#set text(lang: "zh", size: 12pt, spacing: 0.25em)
+#set text(lang: "zh", size: 10.5pt, spacing: 0.25em)
 #set par(
   first-line-indent: 0em,
-  leading: 0.9em,
+  leading: 0.7em,
   spacing: 1.5em,
 )
 
