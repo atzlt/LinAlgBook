@@ -5,7 +5,7 @@
 
 我们在@sec:lin-space 中简单提到了线性子空间. 顾名思义, 线性子空间就是一个大空间中的一个子集, 它继承了大空间上的加法和数乘, 自己也能构成一个线性空间. 本章将更深入地研究子空间的结构, 以及它与线性映射之间的联系.
 
-除此之外, 我们还会遇到另一个问题: 如何严格地表述 "忽略掉空间中的某些方向" 这件事? 例如测量一个物体的高度时, 我们只关心铅垂方向, 而将水平方向的信息抛到一边. 这个想法将引出一个重要的概念——*商空间*. 商空间与线性映射的像之间有着深刻的联系, 最终由_第一同构定理_统一起来.
+除此之外, 我们还会遇到另一个问题: 如何严格地表述 "忽略掉空间中的某些方向" 这件事? 例如测量一个物体的高度时, 我们只关心铅垂方向, 而将水平方向的信息抛到一边. 这个想法将引出一个重要的概念: *商空间*. 商空间与线性映射的像之间有着深刻的联系, 最终由_第一同构定理_统一起来.
 
 == 线性子空间
 
@@ -184,6 +184,8 @@ $dim im phi$ 也被称为 $phi$ 的*秩*, 记为 $rk phi$.
 #proposition[
   $U$ 与 $im phi$ 同构, 当且仅当 $phi$ 是单射.
 ]
+
+如果 $phi:U->V$ 是单射, 称 $phi$ 为 $U$ 到 $V$ 的一个*嵌入*.
 
 反过来, 若 $phi$ 不是单射, 则存在 $u!=u'$ 使得 $phi(u)=phi(u')$, 于是 $phi(u-u')=0$. 记 $u-u'=a_1 u_1+...+a_m u_m$, 其中 $a_i$ 不全为零, 则 $a_1 phi(u_1)+...+a_m phi(u_m)=0$, 所以 $phi(u_1),...,phi(u_m)$ 线性相关, 于是 $dim im phi<dim U$.
 
@@ -403,9 +405,12 @@ $
   *线性.* 直接计算:
 
   $
-    psi((u+ker phi)+(u'+ker phi)) & = psi((u+u')+ker phi) = phi(u+u') \
-                                  & = phi(u)+phi(u') = psi(u+ker phi)+psi(u'+ker phi), \
-           psi(k dot (u+ker phi)) & = psi(k u+ker phi) = phi(k u) = k phi(u) = k dot psi(u+ker phi).
+      & psi((u+ker phi)+(u'+ker phi)) \
+    = & psi((u+u')+ker phi) = phi(u+u') \
+    = & phi(u)+phi(u') = psi(u+ker phi)+psi(u'+ker phi), \
+      & psi(k dot (u+ker phi)) \
+    = & psi(k u+ker phi) = phi(k u) = k phi(u) \
+    = & k dot psi(u+ker phi).
   $
 
   *单射.* 若 $psi(u+ker phi)=0$, 则 $phi(u)=0$, 即 $u in ker phi$, 所以 $u+ker phi = 0+ker phi$. 因此 $psi$ 是单射.
@@ -447,17 +452,17 @@ $
 这个定理可以用一个图表非常直观简单地表示:
 
 #align(center, diagram({
-	node((-1, 0), [$U$])
-	node((0, 0), [$U quo W$])
-	node((0, 1), [$V$])
-	node((-1.6, 0), [$W$])
-	node((-0.5, 1), [$0$])
-	edge((-1, 0), (0, 1), [$phi$], label-side: right, "->", label-pos: 30%, label-sep: 0pt)
-	edge((-1, 0), (0, 0), [$pi$], label-side: left, "->")
-	edge((0, 0), (0, 1), [$exists!$], label-side: left, "-->")
-	edge((-1.6, 0), (-0.5, 1), "->")
-	edge((-1.6, 0), (-1, 0), [$subset.eq$], label-fill: false, label-angle: right, label-side: center, " ")
-	edge((-0.5, 1), (0, 1), [$subset.eq$], label-fill: false, label-angle: right, label-side: center, " ")
+  node((-1, 0), [$U$])
+  node((0, 0), [$U quo W$])
+  node((0, 1), [$V$])
+  node((-1.6, 0), [$W$])
+  node((-0.5, 1), [$0$])
+  edge((-1, 0), (0, 1), [$phi$], label-side: right, "->", label-pos: 30%, label-sep: 0pt)
+  edge((-1, 0), (0, 0), [$pi$], label-side: left, "->")
+  edge((0, 0), (0, 1), [$exists!$], label-side: left, "-->")
+  edge((-1.6, 0), (-0.5, 1), "->")
+  edge((-1.6, 0), (-1, 0), [$subset.eq$], label-fill: false, label-angle: right, label-side: center, " ")
+  edge((-0.5, 1), (0, 1), [$subset.eq$], label-fill: false, label-angle: right, label-side: center, " ")
 }))
 
 这种图叫做*交换图*. 每个节点代表一个线性空间, 每条箭头代表一个线性映射. "交换" 的意思是: 从同一个节点出发, 沿着不同的路径走到另一个节点, 结果相同. 在这张图中, $phi$ 将 $U$ 映射到 $V$, 将子空间 $W$ 映射到 $0$. 从 $U$ 到 $V$ 有两条路: 一条是直接走 $phi$, 另一条是先走 $pi$ 再到 $U quo W$, 再走 $tilde(phi)$ 到 $V$. 交换性说的就是 $phi = tilde(phi) compose pi$, 这正是万有性质的内容. 图中的虚线箭头 $tilde(phi)$ 标有 $exists!$, 表示存在且唯一.
@@ -536,7 +541,7 @@ $ 0 -> W ->^iota U ->^pi U quo W -> 0. $
 
   + 我们上面已经看过了 $D:P_(n+1)->P_n$ 的例子. 实际上, 所有关于 $x$ 的一元多项式构成一个无限维线性空间, 记为 $RR[x]$, 而求导法则说明 $D:RR[x]->RR[x]$ 是线性的. 这个映射的像是什么? 核是什么? 它们是有限维的吗?
 
-  + 我们令 $V$ 是下面的线性空间: $V$ 由所有无限长的实数列构成, 即 $V={(a_1,a_2,...):a_i in RR}$. $V$ 上的加法和数乘均为每一项分别运算. 我们可以定义一个映射 $phi:V->V$, $phi(a_1,a_2,...)=(a_1-a_2,a_3-a_4,...)$. 这个映射的像是什么? 核是什么? 它们是有限维的吗?
+  + 我们令 $V$ 是下面的线性空间: $V$ 由所有无限长的实数列构成, 即 $V={(a_1,a_2,...):a_i in RR}$. $V$ 上的加法和数乘均为每一项分别运算. 我们可以定义一个映射 $phi:V->V$, $phi(a_1, a_2, ...)=(a_1-a_2,a_3-a_4,...)$. 这个映射的像是什么? 核是什么? 它们是有限维的吗?
 ]
 
 #exercise[
@@ -553,31 +558,31 @@ $ 0 -> W ->^iota U ->^pi U quo W -> 0. $
   严格来说, 令 $F(x,y)=x^2+y^2-1 in cal(C)^oo (RR^2)$. 令 $I$ 为_所有 $F$ 的倍数_张成的子空间 (不只是 $F$ 本身), 即 $I={F(x,y) dot G(x,y):G(x,y) in cal(C)^oo (RR^2)}$.
 
   1. 验证 $I$ 确实是线性子空间.
-  
+
   因此, $cal(C)^oo (RR^2) quo I$ 就应该是我们想要的 "单位圆上的函数". 我们可以验证这一点. 单位圆上的函数有另一种表示方法, 即周期为 $2pi$ 的光滑函数, 输入为单位圆上某点的角度. 因此, 令 $V={f:RR->RR:f(theta)=f(theta+2pi)}$ 为所有周期为 $2pi$ 的光滑函数.
 
   2. 验证 $V$ 是线性空间.
-  
+
   我们可以构造一个映射 $Phi:cal(C)^oo (RR^2)->V$. 这个映射是这样定义的: 假设 $G(x,y) in cal(C)^oo (RR^2)$, 那么 $Phi(G)$ 是一个周期函数 $f(theta)$, 满足 $f(theta)=G(cos theta,sin theta)$, 即, $G$ 在单位圆上的部分.
 
   3. 证明 $Phi$ 是满射. 你可以利用如下的事实: 函数
 
     $
-      g(x)=cases(ee^(-1/x^2) quad &x>0,0 & x<=0)
+      g(x)=cases(ee^(-1/x^2) quad &x>0, 0 & x<=0)
     $
 
     是 $RR$ 上的光滑函数且在 $0$ 处的任意阶导数为 $0$.
-  
+
   我们接下来证明: 如果 $G in cal(C)^oo (RR^2)$ 在单位圆上等于 $0$, 那么 $G(x,y)/(x^2+y^2-1)$ 仍然是光滑函数. 显然, 我们只需要证明它在单位圆附近是光滑的, 因此我们使用极坐标 $(r,theta)$ ($r>0$ 以规避 $0$ 附近 $theta$ 不良定义的问题).
-  
+
   4. 由微积分基本定理, 证明
-  
+
     $ G(r,theta)=(r-1) integral_0^1 (pd G)/(pd r) (1+t(r-1),theta) dif t. $
 
   5. 记 $H(r,theta)=integral_0^1 (pd G)/(pd r) (1+t(r-1),theta) dif t$, 证明 $H$ 在 $RR^2 without {0}$ 上光滑且
-  
+
     $ G(x,y)/(x^2+y^2-1)=H(x,y)/(sqrt(x^2+y^2)+1). $
-  
+
   6. 由此推出 $ker Phi=I$, 进而 $cal(C)^oo (RR^2) quo I tilde.equiv V$.
 
   这一视角在代数几何中非常根本, 以至于 $cal(C)^oo (RR^2) quo I$ 这种构造有一个名字: *坐标环*.

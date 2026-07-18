@@ -31,7 +31,7 @@
   )
 }
 
-#let canvas(it, ..args, scale: 100%) = figure(cetz.canvas(it, length: 28.35pt * scale), ..args)
+#let canvas(it, ..args, scale: 100%) = figure(cetz.canvas(it, length: 0.6cm * scale), ..args)
 
 // Theorion environments
 #let render-fn-clouds(

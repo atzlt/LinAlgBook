@@ -1123,7 +1123,7 @@ $
 
   $
     dif/(dif x) vec(1, 0, 0, 0)=vec(0, 0, 0); quad
-    dif/(dif x) vec(0, 1, 0, 0)=vec(1, 0, 0); quad
+    dif/(dif x) vec(0, 1, 0, 0)=vec(1, 0, 0); \
     dif/(dif x) vec(0, 0, 1, 0)=vec(0, 2, 0); quad
     dif/(dif x) vec(0, 0, 0, 1)=vec(0, 0, 3).
   $

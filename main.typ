@@ -60,7 +60,7 @@
 
 #show heading.where(level: 1): it => pagebreak(weak: true) + text(size: 1.25em, it)
 #show heading.where(level: 2): it => v(1.5em) + text(size: 1.1em, it)
-#show heading.where(level: 3): it => v(1em) + block(stroke: (bottom: 0.5pt), inset: (bottom: 5pt), it)
+#show heading.where(level: 3): it => v(1em) + block(stroke: (bottom: 0.5pt), inset: (bottom: 5pt), text(size: 0.95em, it))
 
 #show: show-parts
 #outline(target: parts-and-headings)
@@ -68,3 +68,4 @@
 #part[线性结构]
 #include "./chapters/ch1.typ"
 #include "./chapters/ch2.typ"
+#include "./chapters/ch3.typ"
