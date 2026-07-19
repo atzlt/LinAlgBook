@@ -1,7 +1,7 @@
 #import "@preview/theorion:0.5.0": *
 #import cosmos.rainbow: *
 #import "@preview/cetz:0.4.2" as cetz
-#import "@preview/fletcher:0.5.8": diagram, node, edge
+#import "@preview/fletcher:0.5.8": diagram, edge, node
 
 #import "shorthand.typ": *
 
@@ -20,7 +20,7 @@
   cetz.draw.set-style(
     mark: (end: (symbol: ")>", fill: color, stroke: (dash: "solid", color: color))),
     stroke: color,
-    content: (frame: "rect", stroke: none, padding: .1)
+    content: (frame: "rect", stroke: none, padding: .1),
   )
   cetz.draw.line(..args, name: "_line")
   if label != none {
@@ -98,47 +98,54 @@
 
 // author: tinger
 
-#let part = figure.with(
-  kind: "part",
-  // same as heading
-  numbering: "一",
-  // this cannot use auto to translate this automatically as headings can, auto also means something different for figures
-  supplement: "Part",
-  // empty caption required to be included in outline
-  caption: [],
-)
+#let part(it) = {
+  set page(header: none)
+  figure(
+    kind: "part",
+    // same as heading
+    numbering: "一",
+    // this cannot use auto to translate this automatically as headings can, auto also means something different for figures
+    supplement: "Part",
+    // empty caption required to be included in outline
+    caption: [],
+    it
+  )
+}
 
 #let show-parts(it) = {
   // emulate element function by creating show rule
   show figure.where(kind: "part"): it => {
-    pagebreak(weak: true);
-    v(30%);
+    pagebreak(weak: true)
+    v(30%)
     align(
       center,
-      text(2.5em)[*第#it.counter.display("一")部分*\ #it.body]
+      text(2.5em)[*第#it.counter.display("一")部分*\ #it.body],
     )
-    pagebreak(weak: true);
+    pagebreak(weak: true)
   }
-  
+
   // no access to element in outline(indent: it => ...), so we must do indentation in here instead of outline
   show outline.entry: it => {
     if it.element.func() == figure {
       // we're configuring part printing here, effectively recreating the default show impl with slight tweaks
-      let res = link(it.element.location(), 
+      let res = link(
+        it.element.location(),
         // we must recreate part of the show rule from above once again
         if it.element.numbering != none {
           numbering("第一部分", ..it.element.counter.at(it.element.location()))
-        } + sym.space.quad + it.element.body
+        }
+          + sym.space.quad
+          + it.element.body,
       )
-  
+
       if it.fill != none {
         res += [ ] + box(width: 1fr, it.fill) + [ ]
       } else {
         res += h(1fr)
       }
-  
+
       res += link(it.element.location(), it.page())
-      strong(res)
+      v(1em) + strong(res)
     } else {
       // we're doing indenting here
       h(1em * it.level) + it

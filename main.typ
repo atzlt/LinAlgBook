@@ -69,3 +69,6 @@
 #include "./chapters/ch1.typ"
 #include "./chapters/ch2.typ"
 #include "./chapters/ch3.typ"
+
+#part[多线性代数]
+#include "./chapters/ch4.typ"
