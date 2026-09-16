@@ -72,3 +72,4 @@
 
 #part[多线性代数]
 #include "./chapters/ch4.typ"
+#include "./chapters/ch5.typ"

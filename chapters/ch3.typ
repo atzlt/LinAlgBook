@@ -131,11 +131,11 @@ $
 
 #definition[
   设 $U_1, U_2 subset.eq V$ 是子空间. 如果 $U_1 inter U_2 = {0}$, 则称 $U_1+U_2$ 是*直和*, 记作 $U_1 plus.o U_2$.
+
+  如果 $V$ 中的子空间 $U_1$, $U_2$ 满足 $V=U_1+U_2$ 且 $U_1 inter U_2={0}$, 那么 $V=U_1 plus.o U_2$, 称为 $V$ 的一个*直和分解*.
 ]
 
-这样一来, 直和中的每个向量 $v in U_1 plus.o U_2$ 都可以_唯一_地写成 $v = u_1 + u_2$, 其中 $u_1 in U_1$, $u_2 in U_2$.
-
-这个唯一表示使我们能把 $v$ 等同于一个有序对 $(u_1,u_2)$. 换句话说, 映射
+这样一来, 直和中的每个向量 $v in U_1 plus.o U_2$ 都可以_唯一_地写成 $v = u_1 + u_2$, 其中 $u_1 in U_1$, $u_2 in U_2$. 这个唯一表示使我们能把 $v$ 等同于一个有序对 $(u_1,u_2)$. 换句话说, 映射
 
 $
   U_1 plus.o U_2 -> U_1 times U_2, quad u_1+u_2 mapsto (u_1,u_2)
@@ -149,11 +149,21 @@ $
 
 如果 $U_1 inter U_2={0}$, 那么取 $U_1$ 的一组基和 $U_2$ 的一组基, 合起来就是 $U_1 plus.o U_2$ 的一组基. 因此, 直和的维数满足 $dim U_1 plus.o U_2 = dim U_1 + dim U_2$.
 
+反过来, 可以用维数来判断一个和是否为直和. 由@prop:sum-dim, $U_1+U_2$ 的维数比 $dim U_1+dim U_2$ 少的正好是交的维数, 所以只要维数没有损失, 交就只能为零空间:
+
 #proposition[
-  如果 $U_1$ 和 $U_2$ 是 $V$ 的子空间, 那么 $V = U_1 plus.o U_2$ 当且仅当 $V = U_1+U_2$ 且 $U_1 inter U_2 = {0}$. 这样的两个空间称为 $V$ 的一个*直和分解*.
+  设 $U_1$, $U_2$ 是有限维空间 $V$ 的子空间. 如果 $V=U_1+U_2$ 且 $dim V=dim U_1+dim U_2$, 那么 $V=U_1 plus.o U_2$.
+]<prop:direct-sum-criterion>
+
+#proof[
+  由@prop:sum-dim 与 $V=U_1+U_2$,
+  $
+    dim V=dim U_1+dim U_2-dim (U_1 inter U_2).
+  $
+  而已知 $dim V=dim U_1+dim U_2$, 所以 $dim (U_1 inter U_2)=0$, 也就是说 $U_1 inter U_2={0}$. 于是 $U_1+U_2$ 是直和, 而它等于 $V$, 所以 $V=U_1 plus.o U_2$.
 ]
 
-假设 $V = U_1 plus.o U_2$. 对每个 $v = u_1+u_2$, 可以定义*投影映射* $p_i (v)=u_i$. 则 $p_1, p_2: V -> V$ 是线性映射, 且满足一个特殊的性质: $p_i compose p_i = p_i$, 且 $im p_1 = U_1$, $ker p_1 = U_2$ (反过来亦然). 像这样满足 $p compose p = p$ 的线性映射称为*幂等算子*.
+假设 $V = U_1 plus.o U_2$. 对每个 $v = u_1+u_2$, 可以定义*投影映射* $p_i (v)=u_i$. 则 $p_1, p_2: V -> V$ 是线性映射, 且满足一个特殊的性质: $p_i compose p_i = p_i$, 且 $im p_1 = U_1$, $ker p_1 = U_2$. 像这样满足 $p compose p = p$ 的线性映射称为*幂等算子*.
 
 #example[
   在 $RR^2$ 中, 将 $(x,y)$ 映射到 $(x,0)$ 的映射是沿着 $y$ 轴到 $x$ 轴上的投影. 它的核是 $y$ 轴, 像就是 $x$ 轴.
@@ -265,6 +275,26 @@ $
 $
 
 也就是 $B$ 的行列与 $A$ 互换. 这个操作称为*矩阵转置*, 记为 $B=A^top$.
+
+矩阵转置就是转置映射的矩阵表示, 所以转置映射的性质会立刻翻译成转置的性质. 例如, 转置映射会把复合的顺序倒过来: 对线性映射 $phi: U -> V$ 与 $psi: W -> U$, 对每个 $g in V^*$ 都有
+
+$
+  (phi compose psi)^*(g) = g compose phi compose psi = (psi^* compose phi^*)(g),
+$
+
+所以 $(phi compose psi)^* = psi^* compose phi^*$. 写成矩阵, 就是
+
+$
+  (A B)^top = B^top A^top.
+$
+
+由此也可以看出转置与求逆的关系. 如果 $A$ 可逆, 那么它对应的线性映射 $phi$ 也可逆. 把 $phi compose phi^(-1) = phi^(-1) compose phi = id$ 两边取转置, 由上面的公式与 $id^* = id$ 得 $(phi^(-1))^* compose phi^* = phi^* compose (phi^(-1))^* = id$, 所以 $phi^*$ 可逆, 且 $(phi^*)^(-1) = (phi^(-1))^*$. 写成矩阵, 就是
+
+$
+  (A^top)^(-1) = (A^(-1))^top,
+$
+
+也就是说, 求逆与转置可以交换顺序.
 
 有了转置映射, 我们可以回过头来解释对偶基在换基下的行为. 换一组基, 本质上就是对 $V$ 施加一个可逆的线性变换 $phi: V -> V$, 把旧基 $e_i$ 映到新基 $phi(e_i) = e'_i$. 这个 $phi$ 在旧基下的矩阵就是过渡矩阵 $P$.
 
@@ -401,7 +431,7 @@ $
 ]
 
 #exercise[
-  设 $phi:U->V$ 是线性映射. 证明 $phi^*: V^* -> U^*$ 是线性的, 并且 $(phi compose psi)^* = psi^* compose phi^*$.
+  设 $phi:U->V$ 是线性映射. 证明 $phi^*: V^* -> U^*$ 是线性的.
 ]
 
 #exercise[
@@ -442,7 +472,7 @@ $
 
     - (乘积) 对任意线性空间 $X$ 和任意一族线性映射 $phi_i: X -> RR$, 存在唯一的线性映射 $phi: X -> P$ 使得 $p_j compose phi = phi_j$ 对所有 $j$ 成立.
     - (余乘积) 对任意线性空间 $Y$ 和任意一族线性映射 $psi_i: RR -> Y$, 存在唯一的线性映射 $psi: C -> Y$ 使得 $psi compose i_j = psi_j$ 对所有 $j$ 成立.
-  
+
   + 证明如果 $P'$ 和 $C'$ 分别是满足这两个万有性质的空间, 那么存在唯一的同构 $P' tilde.equiv P$, $C' tilde.equiv C$.
 
   + 证明 $C$ 是 $P$ 的子空间, 且当 $I$ 无穷时 $C subset.neq P$. (提示: 考虑全 $1$ 序列 $(1,1,1,...)$.)
