@@ -6,9 +6,21 @@
 #import "shorthand.typ": *
 
 #let show-ref(it) = {
-  show ref: it => if query(it.target).len() == 0 {
-    return text(fill: red, "<未找到引用" + str(it.target) + ">")
-  } else {
+  show ref: it => {
+    let els = query(it.target)
+    if els.len() == 0 {
+      return text(fill: red, "<未找到引用" + str(it.target) + ">")
+    }
+    let el = els.first()
+    if el.func() == heading and el.numbering != none {
+      let nums = counter(heading).at(el.location())
+      if el.level == 1 and nums.len() > 0 {
+        return link(el.location(), [第#nums.first()章])
+      }
+      if el.level == 2 and nums.len() >= 2 {
+        return link(el.location(), [第#nums.at(0).#nums.at(1)节])
+      }
+    }
     it
   }
   it
