@@ -1,7 +1,7 @@
 #import "@preview/theorion:0.5.0": *
 #import cosmos.rainbow: *
 #import "@preview/cetz:0.4.2" as cetz
-#import "@preview/fletcher:0.5.8": diagram as diagram-raw, edge, node
+#import "@preview/fletcher:0.5.8": diagram, edge, node
 
 #import "shorthand.typ": *
 
@@ -12,14 +12,6 @@
     it
   }
   it
-}
-
-#let wrap-html-frame(it) = context {
-  if target() == "html" {
-    html.elem("figure", attrs: (class: "typst"), html.frame(it))
-  } else {
-    it
-  }
 }
 
 // Drawing utilities
@@ -39,8 +31,7 @@
   )
 }
 
-#let canvas(it, ..args, scale: 100%) = wrap-html-frame(figure(cetz.canvas(it, length: 0.6cm * scale), ..args))
-#let diagram(..args) = wrap-html-frame(diagram-raw(..args))
+#let canvas(it, ..args, scale: 100%) = figure(cetz.canvas(it, length: 0.6cm * scale), ..args)
 
 // Theorion environments
 #let render-fn-clouds(

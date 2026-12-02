@@ -30,16 +30,15 @@
 #show heading: i-figured.reset-counters
 #show figure: i-figured.show-figure.with(level: 2)
 
-
 #set page(
-  paper: "a5",
+  paper: "iso-b5",
   numbering: "1",
   header: context {
   set text(0.8em)
   hydra(1) + h(1fr) + hydra(2) + line(length: 100%, stroke: 0.5pt)
 })
 
-#set text(lang: "zh", size: 10.5pt, spacing: 0.25em)
+#set text(lang: "zh", size: 12pt, spacing: 0.25em)
 #set par(
   first-line-indent: 0em,
   leading: 0.7em,
@@ -73,3 +72,4 @@
 #part[多线性代数]
 #include "./chapters/ch4.typ"
 #include "./chapters/ch5.typ"
+#include "./chapters/ch6.typ"
