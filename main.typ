@@ -35,10 +35,10 @@
   numbering: "1",
   header: context {
   set text(0.8em)
-  hydra(1) + h(1fr) + hydra(2) + line(length: 100%, stroke: 0.5pt)
+  hydra(1) + h(1fr) + hydra(2) + line(length: 100%, stroke: 0.25pt)
 })
 
-#set text(lang: "zh", size: 12pt, spacing: 0.25em)
+#set text(lang: "zh", size: 11pt, spacing: 0.25em)
 #set par(
   first-line-indent: 0em,
   leading: 0.7em,
@@ -58,8 +58,8 @@
 ))
 
 #show heading.where(level: 1): it => pagebreak(weak: true) + text(size: 1.25em, it)
-#show heading.where(level: 2): it => v(1.5em) + text(size: 1.1em, it)
-#show heading.where(level: 3): it => v(1em) + block(stroke: (bottom: 0.5pt), inset: (bottom: 5pt), text(size: 0.95em, it))
+#show heading.where(level: 2): it => v(0.5em) + text(size: 1.1em, it)
+#show heading.where(level: 3): it => v(0.5em) + block(stroke: (bottom: 0.5pt), inset: (bottom: 5pt), text(size: 0.95em, it))
 
 #show: show-parts
 #outline(target: parts-and-headings)
@@ -73,3 +73,5 @@
 #include "./chapters/ch4.typ"
 #include "./chapters/ch5.typ"
 #include "./chapters/ch6.typ"
+#include "./chapters/ch7.typ"
+#include "./chapters/ch8.typ"

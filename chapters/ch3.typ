@@ -46,8 +46,8 @@ $
 与乘积空间相关联的有两个自然的线性映射:
 
 $
-  p_U: U times V -> U, quad p_U (u,v)=u,\
-  p_V: U times V -> V, quad p_V (u,v)=v.
+  p_U: U times V -> U, space p_U (u,v)=u,\
+  p_V: U times V -> V, space p_V (u,v)=v.
 $
 
 它们分别将 $(u,v)$ "投影" 到第一个和第二个分量上, 因此称为*投影映射*.
@@ -59,8 +59,8 @@ $
 反过来, 我们也可以把 $U$ 和 $V$ 分别自然地 "放入" $U times V$ 中:
 
 $
-  i_U: U -> U times V, quad i_U (u)=(u,0),\
-  i_V: V -> U times V, quad i_V (v)=(0,v).
+  i_U: U -> U times V, space i_U (u)=(u,0),\
+  i_V: V -> U times V, space i_V (v)=(0,v).
 $
 
 这些映射被称为*含入映射*, 它们都是单射.
@@ -81,7 +81,7 @@ $
   对任意线性空间 $X$ 和任意一对线性映射 $phi: X -> U$, $psi: X -> V$, 存在唯一的线性映射 $f: X -> U times V$ 使得
 
   $
-    p_U compose f = phi, quad p_V compose f = psi.
+    p_U compose f = phi, space p_V compose f = psi.
   $
 
   #align(center, diagram({
@@ -103,7 +103,7 @@ $
   对任意线性空间 $Y$ 和任意一对线性映射 $phi: U -> Y$, $psi: V -> Y$, 存在唯一的线性映射 $g: U times V -> Y$ 使得
 
   $
-    g compose i_U = phi, quad g compose i_V = psi.
+    g compose i_U = phi, space g compose i_V = psi.
   $
 
   #align(center, diagram({
@@ -138,7 +138,7 @@ $
 这样一来, 直和中的每个向量 $v in U_1 plus.o U_2$ 都可以_唯一_地写成 $v = u_1 + u_2$, 其中 $u_1 in U_1$, $u_2 in U_2$. 这个唯一表示使我们能把 $v$ 等同于一个有序对 $(u_1,u_2)$. 换句话说, 映射
 
 $
-  U_1 plus.o U_2 -> U_1 times U_2, quad u_1+u_2 mapsto (u_1,u_2)
+  U_1 plus.o U_2 -> U_1 times U_2, space u_1+u_2 mapsto (u_1,u_2)
 $
 
 是一个同构. 因此, 直和与乘积空间其实是同构的. 它们的区别是, _直和_将它们看作同一个大空间中的子空间, 而它们的直和也是大空间的子空间; 乘积空间则是外部的构造, 和大空间没有关系.
@@ -246,7 +246,7 @@ $
 这样一来, 每个 $V$ 上的泛函都沿着 $phi$ 被 "拉回" 到了 $U$ 上. 这个复合操作定义了一个映射
 
 $
-  phi^*: V^* -> U^*, quad phi^*(psi) = psi compose phi.
+  phi^*: V^* -> U^*, space phi^*(psi) = psi compose phi.
 $
 
 容易验证 $phi^*$ 是线性的, 称为 $phi$ 的*转置映射* (或*对偶映射*).
@@ -307,29 +307,29 @@ $
 
 这样一来, 对偶基的变换公式就呼之欲出了: 基按 $P$ 变换, 对偶基按 $(P^(-1))^top$ 变换. 两者一般不同, 这正是 $e_i |-> alpha_i$ 这个同构依赖于基的选取的原因所在.
 
-=== 对偶的对偶
+=== 对偶的对偶 <ssec:dual-of-dual>
 
 对偶空间的对偶给出一个更有趣的结构. $V^*$ 本身是一个线性空间, 所以我们可以考虑它的对偶 $(V^*)^*$  -- 即 $V^*$ 上所有线性泛函构成的线性空间. 这个构造听起来非常抽象 -- 函数空间上的函数 -- 但是我们会看到, 事实上这个空间中有一大类元素是我们非常熟悉的对象.
 
 $V^*$ 中的元素是 $V$ 上的线性泛函 $f: V -> RR$. 给定 $v in V$ 和 $f in V^*$, 我们通常把 $f$ 在 $v$ 处的函数值写作 $f(v)$: 把 $f$ 作用在 $v$ 上, 得到一个实数. 但换个角度, 如果固定 $v$ 而把 $f$ 看作变量, 我们也可以说是 _$v$ 作用在 $f$ 上_, 也就是对 $f$ 在 $v$ 点处求函数值. 我们就得到了一个 $V^*$ 上的函数, *求值函数*:
 
 $
-  "ev"_v: V^* -> RR, quad "ev"_v (f) = f(v).
+  ev_v: V^* -> RR, space ev_v (f) = f(v).
 $
 
 求值函数的意思就是 "对一个函数 $f$, 我们求它在 $v$ 处的函数值".
 
-容易验证 $"ev"_v$ 是线性的, 因此 $"ev"_v in (V^*)^*$, 而映射 $v mapsto "ev"_v$ 是从 $V$ 到 $(V^*)^*$ 的线性映射.
+容易验证 $ev_v$ 是线性的, 因此 $ev_v in (V^*)^*$, 而映射 $v mapsto ev_v$ 是从 $V$ 到 $(V^*)^*$ 的线性映射.
 
-这个映射一定是单射: 如果 $"ev"_v = 0$, 那么对所有 $f in V^*$ 都有 $f(v)=0$. 但若 $v eq 0$, 我们可以取 $v$ 作为基向量之一, 构造一个在 $v$ 处取 $1$ 的线性泛函, 从而得到矛盾. 因此 $v=0$, 映射是单射.
+这个映射一定是单射: 如果 $ev_v = 0$, 那么对所有 $f in V^*$ 都有 $f(v)=0$. 但若 $v eq 0$, 我们可以取 $v$ 作为基向量之一, 构造一个在 $v$ 处取 $1$ 的线性泛函, 从而得到矛盾. 因此 $v=0$, 映射是单射.
 
 那么它是不是满射呢? 这取决于 $V$ 的维数. 如果 $V$ 是无限维的, 那么 $(V^*)^*$ 远比 $V$ "大", 这个映射不会是满射. 但在有限维情形下, 由对偶基的构造知 $dim V = dim V^* = dim (V^*)^*$, 而单射加上维数相等就意味着双射. 因此:
 
 #theorem[
-  如果 $V$ 是有限维线性空间, 那么映射 $V -> (V^*)^*$, $v mapsto "ev"_v$ 是一个同构.
+  如果 $V$ 是有限维线性空间, 那么映射 $V -> (V^*)^*$, $v mapsto ev_v$ 是一个同构.
 ]
 
-这个同构_不依赖于基的选取_. 映射 $v mapsto "ev"_v$ 的定义完全不涉及基, 因此它是一个自然存在的同构.
+这个同构_不依赖于基的选取_. 映射 $v mapsto ev_v$ 的定义完全不涉及基, 因此它是一个自然存在的同构.
 
 
 === \* 零化子
@@ -346,7 +346,7 @@ $
 
 #proposition[
   设 $W subset.eq V$ 是有限维线性空间 $V$ 的子空间. 则 $"Ann"(W)$ 自然地同构于 $(V quo W)^*$.
-]
+]<prop:ann-quotient>
 
 #proof[
   定义映射 $Phi: V^* -> (V quo W)^*$ 如下: 对 $phi in V^*$, 令 $Phi(phi)(v+W)=phi(v)$. 若 $v+W=v'+W$, 则 $v-v' in W$, 所以 $phi(v)-phi(v')=phi(v-v')$. 这个值不一定为 $0$ — 除非 $phi in "Ann"(W)$. 因此将 $Phi$ 限制在 $"Ann"(W)$ 上时, 它是良定义的, 并且给出 $"Ann"(W)$ 到 $(V quo W)^*$ 的同构.
@@ -359,7 +359,7 @@ $
 #definition[
   设 $U$, $V$ 是线性空间. 所有从 $U$ 到 $V$ 的线性映射构成的集合记作 $Hom(U, V)$. 在 $Hom(U, V)$ 上定义加法和数乘:
 
-  $ (phi + psi)(u) = phi(u) + psi(u), quad (k phi)(u) = k dot phi(u). $
+  $ (phi + psi)(u) = phi(u) + psi(u), space (k phi)(u) = k dot phi(u). $
 
   容易验证 $Hom(U, V)$ 在这两个运算下构成线性空间.
 ]
@@ -384,7 +384,7 @@ $Hom$ 空间的维数公式也自然地推广了对偶空间的维数公式.
   取 $U$ 的一组基 $e_1,...,e_n$ 和 $V$ 的一组基 $f_1,...,f_m$. 对于每对 $(i,j)$ (其中 $1 <= i <= n$, $1 <= j <= m$), 定义一个线性映射 $E_(i j): U -> V$ 如下:
 
   $
-    E_(i j)(e_k) = cases(f_j quad k=i, 0 quad k!=i)
+    E_(i j)(e_k) = cases(f_j space k=i, 0 space k!=i)
   $
 
   也就是说, $E_(i j)$ 将 $e_i$ 映到 $f_j$, 其余基向量映到 $0$. 容易验证这些 $E_(i j)$ 构成 $Hom(U, V)$ 的一组基. 一共有 $n dot m$ 个这样的映射, 因此维数为 $n dot m$.
@@ -450,7 +450,7 @@ $
   假设空间 $W$ 和映射 $p_U:W->U$, $p_V:W->V$ 满足对任意线性空间 $X$ 和任意一对线性映射 $phi: X -> U$, $psi: X -> V$, 存在唯一的线性映射 $f: X -> W$ 使得
 
   $
-    p_U compose f = phi, quad p_V compose f = psi,
+    p_U compose f = phi, space p_V compose f = psi,
   $
 
   那么存在唯一的同构 $W tilde.equiv U times V$.
@@ -485,17 +485,17 @@ $
 ]
 
 #exercise[
-  对有限维空间 $V$, 证明 $V$ 和 $(V^*)^*$ 之间的同构 $v mapsto "ev"_v$ 是*自然*的, 即对任意线性映射 $phi: V -> W$, 下图交换:
+  对有限维空间 $V$, 证明 $V$ 和 $(V^*)^*$ 之间的同构 $v mapsto ev_v$ 是*自然*的, 即对任意线性映射 $phi: V -> W$, 下图交换:
 
   #align(center, diagram({
     node((0, 0), [$V$])
     node((2, 0), [$(V^*)^*$])
     node((0, 1), [$W$])
     node((2, 1), [$(W^*)^*$])
-    edge((0, 0), (2, 0), [$v mapsto "ev"_v$], "->")
+    edge((0, 0), (2, 0), [$v mapsto ev_v$], "->")
     edge((0, 0), (0, 1), [$phi$], "->")
     edge((2, 0), (2, 1), [$(phi^*)^*$], "->", label-side: left)
-    edge((0, 1), (2, 1), [$w mapsto "ev"_w$], "->", label-side: right)
+    edge((0, 1), (2, 1), [$w mapsto ev_w$], "->", label-side: right)
   }))
 ]
 

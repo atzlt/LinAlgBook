@@ -4,7 +4,15 @@
 #let quo = $class("binary", \/)$
 #let pd = $upright(partial)$
 #let ee = "e"
+#let ev = "ev"
 #let Mat = "Mat"
+
+#let SO = "SO"
+#let SL = "SL"
+#let GL = "GL"
+
+#let Bil = "Bil"
+#let End = "End"
 
 #let cvs(x, y) = $lr(chevron.l #x, #y chevron.r)$
 

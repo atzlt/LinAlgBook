@@ -137,7 +137,7 @@
 ]<prop:subspace-dim-less>
 
 #proof[
-  取 $U$ 的一组基. 这组基在 $U$ 中线性无关; 由于 $U$ 上的加法与数乘和 $V$ 上的一样, 它在 $V$ 中也线性无关. @cor:basis-completion 说, 它可以扩充为 $V$ 的一组基. $V$ 的基有 $dim V$ 个向量, $U$ 的基有 $dim U$ 个向量, 所以必须有 $dim U<=dim V$ 才能扩充. 如果 $dim U=dim V$, 说明不需要扩充 -- $U$ 的基已经是 $V$ 的基了, 因此 $U=V$.
+  取 $U$ 的一组基. 这组基在 $U$ 中线性无关; 由于 $U$ 上的加法与数乘和 $V$ 上的一样, 它在 $V$ 中也线性无关.@cor:basis-completion 说, 它可以扩充为 $V$ 的一组基. $V$ 的基有 $dim V$ 个向量, $U$ 的基有 $dim U$ 个向量, 所以必须有 $dim U<=dim V$ 才能扩充. 如果 $dim U=dim V$, 说明不需要扩充 -- $U$ 的基已经是 $V$ 的基了, 因此 $U=V$.
 ]
 
 这个证明中用到了一个重要的事实: _$U$ 的一组基可以扩充为 $V$ 的一组基_. 更一般地说, 给定子空间 $U subset.eq V$, 我们总可以找到 $V$ 的一组基, 使得其中前 $dim U$ 个向量是 $U$ 的基, 后 $dim V - dim U$ 个向量补齐了剩余的方向. 这个 $U$ 的基可以扩充为 $V$ 的基的事实之后还会多次用到.
@@ -538,7 +538,7 @@ $ 0 -> W ->^iota U ->^pi U quo W -> 0. $
 #exercise[
   + 证明: 如果 $dim U<dim V$, 那么线性映射 $phi:U->V$ 不可能是满射.
 
-  + 证明: 如果 $dim U>dim V$, 那么线性映射 $phi:U->V$ 不可能是单射. (提示: @prop:subspace-dim-less.)
+  + 证明: 如果 $dim U>dim V$, 那么线性映射 $phi:U->V$ 不可能是单射. (提示:@prop:subspace-dim-less.)
 ]
 
 #exercise[
@@ -601,7 +601,7 @@ $ 0 -> W ->^iota U ->^pi U quo W -> 0. $
   3. 证明 $Phi$ 是满射. 读者可以利用如下的事实: 函数
 
     $
-      g(x)=cases(ee^(-1/x^2) quad &x>0, 0 & x<=0)
+      g(x)=cases(ee^(-1/x^2) space &x>0, 0 & x<=0)
     $
 
     是 $RR$ 上的光滑函数且在 $0$ 处的任意阶导数为 $0$.

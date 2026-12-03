@@ -37,7 +37,7 @@
 #example[
   假设 $V$ 为线性空间. 我们在@sec:construction[]提到过, 所有 $V->V$ 的线性映射构成一个线性空间 $Hom(V, V)$. 我们来构造一个 $Hom(V, V) times Hom(V, V) -> Hom(V, V)$ 的双线性映射:
 
-  $ F: Hom(V, V) times Hom(V, V) -> Hom(V, V), quad F(phi,psi)=phi compose psi. $
+  $ F: Hom(V, V) times Hom(V, V) -> Hom(V, V), space F(phi,psi)=phi compose psi. $
 
   固定 $psi$, 对任意 $phi_1,phi_2 in Hom(V, V)$, $k in RR$, 由线性映射的复合性质:
 
@@ -118,7 +118,7 @@ $
   证明所有双线性映射 $U times V -> W$ 在逐点定义的加法与数乘
 
   $
-    (f+g)(u, v)=f(u, v)+g(u, v), quad (k f)(u, v)=k dot f(u, v)
+    (f+g)(u, v)=f(u, v)+g(u, v), space (k f)(u, v)=k dot f(u, v)
   $
 
   下构成一个线性空间. (当 $W=RR$ 时, 这个空间就是 $Hom(U, V^*)$, 见下一节的习题.)
@@ -171,8 +171,8 @@ $
 双线性型可以从对偶空间的角度来理解. 根据双线性的定义, 固定 $u in U$, 映射 $f(u, -): V -> RR$ 是 $V$ 上的一个线性泛函, 即 $V^*$ 中的元素; 固定 $v in V$, 映射 $f(-, v): U -> RR$ 是 $U^*$ 中的元素. 因此, $f$ 给出了两个映射:
 
 $
-  L_f: U -> V^*, quad L_f (u) = f(u, -),\
-  R_f: V -> U^*, quad R_f (v) = f(-, v).
+  L_f: U -> V^*, space L_f (u) = f(u, -),\
+  R_f: V -> U^*, space R_f (v) = f(-, v).
 $
 
 这两个映射完全决定了 $f$: 由 $L_f$ 可以还原出 $f(u, v)=L_f (u)(v)$, 反过来 $L_f$ 本来就是由 $f$ 定义出来的. 因此, 双线性型也可以视为从 $U$ 到 $V^*$ 的线性映射.
@@ -216,7 +216,7 @@ $
 假设 $f: U times V -> RR$ 是双线性型, $u_1, u_2, ..., u_m$ 是 $U$ 的一组基, $v_1, v_2, ..., v_n$ 是 $V$ 的一组基. 记
 
 $
-  a_(i j)=f(u_i, v_j), quad 1<=i<=m, quad 1<=j<=n,
+  a_(i j)=f(u_i, v_j), space 1<=i<=m, space 1<=j<=n,
 $
 
 把它们排成 $m$ 行 $n$ 列的矩阵 $A=(a_(i j))_(m times n)$. 称 $A$ 是 $f$ 在基 $u_1, u_2, ..., u_m$ 与 $v_1, v_2, ..., v_n$ 下的*矩阵表示*.
@@ -248,7 +248,7 @@ $
 我们还需要研究矩阵表示在换基下的变化. 假设 $U$ 与 $V$ 各自换了一组基 $u'_1, u'_2, ..., u'_m$ 与 $v'_1, v'_2, ..., v'_n$. 与@ex:change-of-basis 一样, 把新基向量的坐标并排放置, 得到过渡矩阵
 
 $
-  P = mat(u'_1, u'_2, ..., u'_m), quad Q = mat(v'_1, v'_2, ..., v'_n).
+  P = mat(u'_1, u'_2, ..., u'_m), space Q = mat(v'_1, v'_2, ..., v'_n).
 $
 
 按同样的方式, 记 $f$ 在新基下的矩阵为 $A'$, 即 $a'_(k l)=f(u'_k, v'_l)$; 要算的就是 $A'$ 与 $A$ 的关系.
@@ -428,7 +428,7 @@ $
 
 == 非退化双线性型 <sec:nondegenerate>
 
-@sec:construction[]里, $V tilde.equiv (V^*)^*$ 有一个不依赖任何选择的同构: 每个 $v$ 对应求值函数 $"ev"_v$. 而 $V tilde.equiv V^*$ 则不然, 其中给出的同构依赖一组基的选取. 事实上, 每一个这样的同构都对应着一个 $V$ 上的双线性型. 假设 $phi: V -> V^*$ 是一个同构. 对任意 $u, v in V$, $phi(u)$ 是 $V$ 上的线性泛函, 所以 $phi(u)(v)$ 是一个实数. 记
+@sec:construction[]里, $V tilde.equiv (V^*)^*$ 有一个不依赖任何选择的同构: 每个 $v$ 对应求值函数 $ev_v$. 而 $V tilde.equiv V^*$ 则不然, 其中给出的同构依赖一组基的选取. 事实上, 每一个这样的同构都对应着一个 $V$ 上的双线性型. 假设 $phi: V -> V^*$ 是一个同构. 对任意 $u, v in V$, $phi(u)$ 是 $V$ 上的线性泛函, 所以 $phi(u)(v)$ 是一个实数. 记
 
 $
   f_phi (u, v) = phi(u)(v).
@@ -439,14 +439,14 @@ $phi$ 是线性的, 而每个 $phi(u)$ 又是线性泛函, 所以 $f_phi$ 对两
 反过来, 给定 $V$ 上的双线性型 $f$, 是不是一定能得到一个 $V -> V^*$ 的同构呢? 一个自然的候选是@sec:bilinear-form[]里的映射
 
 $
-  L_f: V -> V^*, quad L_f (v)=f(v, -).
+  L_f: V -> V^*, space L_f (v)=f(v, -).
 $
 
-但它未必是同构. 由@sec:quotient, 定义域与值域维数相同时, $L_f$ 是同构当且仅当它是单射, 也就是当且仅当它的核只含 $0$. 而 $L_f$ 的核恰好由那些与每个向量配对都为 $0$ 的向量组成.
+但它未必是同构. 由@sec:quotient[], 定义域与值域维数相同时, $L_f$ 是同构当且仅当它是单射, 也就是当且仅当它的核只含 $0$. 而 $L_f$ 的核恰好由那些与每个向量配对都为 $0$ 的向量组成.
 
 所以事情可能失败: 如果存在非零的 $v$ 使得对所有的 $u$, $f(v, u)=0$, 那么 $L_f$ 不是单射, 也就不是同构. 例如, 在 $RR^2$ 上取 $f(u, v)=u_1 v_1$, 那么 $u=vec(0, 1)$ 与所有向量的配对都是 $0$, 于是 $f$ 给不出同构.
 
-把两个方向合起来看. @sec:bilinear-form[]已经说明, $f |-> L_f$ 是 $V$ 上的双线性型与 $Hom(V, V^*)$ 之间的一一对应 (见那里的习题). 在这个对应下, 同构对应的正是 $Hom(V, V^*)$ 中可逆的那些元素.
+把两个方向合起来看.@sec:bilinear-form[]已经说明, $f |-> L_f$ 是 $V$ 上的双线性型与 $Hom(V, V^*)$ 之间的一一对应 (见那里的习题). 在这个对应下, 同构对应的正是 $Hom(V, V^*)$ 中可逆的那些元素.
 
 #definition[
   假设 $f: U times V -> RR$ 是双线性型.
@@ -480,9 +480,9 @@ $
 ]<cor:form-nondegenerate-matrix>
 
 #proof[
-  由@sec:bilinear-matrix, $L_f$ 在基 $u_1, u_2, ..., u_m$ 与对偶基 $beta_1, beta_2, ..., beta_n$ 下的矩阵是 $A^top$. 同样的计算给出 $R_f (v_j)=f(-, v_j)=sum_i a_(i j) alpha_i$, 所以 $R_f$ 在基 $v_1, v_2, ..., v_n$ 与对偶基 $alpha_1, alpha_2, ..., alpha_m$ 下的矩阵是 $A$.
+  由@sec:bilinear-matrix[], $L_f$ 在基 $u_1, u_2, ..., u_m$ 与对偶基 $beta_1, beta_2, ..., beta_n$ 下的矩阵是 $A^top$. 同样的计算给出 $R_f (v_j)=f(-, v_j)=sum_i a_(i j) alpha_i$, 所以 $R_f$ 在基 $v_1, v_2, ..., v_n$ 与对偶基 $alpha_1, alpha_2, ..., alpha_m$ 下的矩阵是 $A$.
 
-  于是左核只含 $0$ 等价于 $A^top$ 可逆, 右核只含 $0$ 等价于 $A$ 可逆. 而由@sec:construction, $A$ 可逆时 $A^top$ 也可逆, 逆是 $(A^(-1))^top$; 把 $A$ 与 $A^top$ 的位置对调就得到反过来的结论. 所以这两个条件是一回事.
+  于是左核只含 $0$ 等价于 $A^top$ 可逆, 右核只含 $0$ 等价于 $A$ 可逆. 而由@sec:construction[], $A$ 可逆时 $A^top$ 也可逆, 逆是 $(A^(-1))^top$; 把 $A$ 与 $A^top$ 的位置对调就得到反过来的结论. 所以这两个条件是一回事.
 ]
 
 #example[
@@ -558,7 +558,7 @@ $W^bot$ 有多大? 在标准内积那个例子里, $W$ 与 $W^bot$ 是一张平�
 #proof[
   考虑映射
   $
-    rho: V -> W^*, quad rho(v)(w) = f(w, v).
+    rho: V -> W^*, space rho(v)(w) = f(w, v).
   $
   对固定的 $v$, $w |-> f(w, v)$ 确实是 $W$ 上的线性泛函, 所以 $rho$ 以 $W^*$ 为值域. 而 $rho(v)=0$ 说的正是 $f(w, v)=0$ 对每个 $w in W$ 成立, 也就是 $v in W^bot$. 因此 $W^bot = ker rho$.
 
@@ -613,7 +613,7 @@ $W inter W^bot$ 能有多大? 下面两个例子里, 它等于 $W$ 本身.
 什么样的 $f$ 才能保证 $W inter W^bot={0}$ 对每个子空间 $W$ 都成立? 若存在非零的 $x$ 使 $f(x, x)=0$, 取 $W$ 为 $x$ 张成, 则对每个 $w=lambda x in W$ 都有 $f(w, x)=lambda f(x, x)=0$, 也就是 $x in W^bot$, 交里就有了非零向量. 所以要保证交为零, 必须有
 
 $
-  f(x, x)!=0, quad forall x!=0.
+  f(x, x)!=0, space forall x!=0.
 $
 
 反对称型永远做不到这一点 (它总有 $f(x, x)=0$), 所以只有对称型有希望. 而满足这个条件的对称型只有两类: $f(x, x)$ 对每个非零的 $x$ 恒为正, 或恒为负, 分别称为*正定*与*负定*.
@@ -637,7 +637,7 @@ $
 ]
 
 #exercise[
-  去掉非退化这个条件, @prop:form-orthogonal-dim 的公式一般不再成立. 在 $RR^2$ 上取 $f(u, v)=u_1 v_1$, 求 $W=RR e_2$ 的正交补, 并与 $dim V-dim W$ 比较; 再说明上面的直观推理中哪一步在 $f$ 退化时失效了.
+  去掉非退化这个条件,@prop:form-orthogonal-dim 的公式一般不再成立. 在 $RR^2$ 上取 $f(u, v)=u_1 v_1$, 求 $W=RR e_2$ 的正交补, 并与 $dim V-dim W$ 比较; 再说明上面的直观推理中哪一步在 $f$ 退化时失效了.
 ]
 
 #exercise[
