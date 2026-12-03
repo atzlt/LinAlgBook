@@ -176,30 +176,30 @@ $
 并且 $A$ 可逆当且仅当 $det A != 0$.
 
 #proposition[
-  设 $A$ 是 $n$ 阶实方阵. 则 $det A^top = det A$.
+  假设 $phi^*: V^*->V^*$ 为 $phi$ 的转置, 则 $det phi^* = det phi$. 对应地, 若 $A$ 是 $n$ 阶实方阵. 则 $det A^top = det A$.
 ]<prop:determinant-transpose>
 
-
 #proof[
-  取 $V$ 的一组基 $e_1, ..., e_n$ 与对偶基 $alpha_1, ..., alpha_n$. 设 $phi$ 的矩阵是 $A = (a_(i j))$, 即 $phi (e_j) = sum_i a_(i j) e_i$. 转置映射 $phi^*$ 由 $phi^* alpha_i = alpha_i compose phi$ 给出, 它在对偶基下的矩阵是 $A^top$.
+  取 $V$ 的基 $e_1, ..., e_n$ 与对偶基 $alpha_1, ..., alpha_n$, 设 $phi$ 的矩阵是 $A = (a_(i j))$, 即 $phi (e_j) = sum_i a_(i j) e_i$. 转置映射 $phi^*$ 由 $phi^* alpha_i = alpha_i compose phi$ 给出, 在对偶基下的矩阵是 $A^top$.
 
-  取 $omega$ 使 $omega(e_1, ..., e_n) = 1$. 对 $f_1, ..., f_n in V^*$, 令
+  取 $omega$ 使 $omega(e_1, ..., e_n) = 1$. 用它把完全反对称型从 $V$ 搬到 $V^*$: 对 $f_1, ..., f_n in V^*$, 令
   $
-    eta(f_1, ..., f_n) = omega(sum_i f_1 (e_i) e_i, ..., sum_i f_n (e_i) e_i).
+    eta(f_1, ..., f_n) = omega (sum_j f_1 (e_j) e_j, ..., sum_j f_n (e_j) e_j).
   $
-  它对每个 $f_j$ 线性, 而交换两个变元时括号里的向量跟着交换, 所以 $eta$ 也是完全反对称 $n$ 线性型. 并且 $eta(alpha_1, ..., alpha_n) = omega(e_1, ..., e_n) = 1$.
+  第 $j$ 个括号是以 $f_j$ 的坐标为坐标的向量. 交换两个变元只是交换两个括号, 所以 $eta$ 也是完全反对称 $n$ 线性型, 并且 $eta(alpha_1, ..., alpha_n) = omega(e_1, ..., e_n) = 1$.
 
-  把 $f_i$ 取成 $phi^* alpha_i$. 由于 $phi^* alpha_i = alpha_i compose phi$, 有 $f_i (e_j) = alpha_i (phi (e_j)) = a_(i j)$, 括号里的向量就是
+  把 $f_i$ 取成 $phi^* alpha_i$. 它的坐标是
   $
-    sum_j a_(i j) e_j = phi (e_i).
+    (phi^* alpha_i)(e_j) = alpha_i (phi (e_j)) = a_(i j),
   $
-  于是
+  所以第 $i$ 个括号以 $A$ 的第 $i$ 行为坐标, 这 $n$ 个括号排成矩阵 $A$. 按行列式的定义, 把 $omega$ 作用在这组向量上就是取坐标矩阵的行列式, 于是
   $
-    eta(phi^* alpha_1, ..., phi^* alpha_n) = omega(phi (e_1), ..., phi (e_n)) = (det phi) omega(e_1, ..., e_n) = det phi.
+    eta(phi^* alpha_1, ..., phi^* alpha_n) = det A.
   $
-  另一方面, 按行列式在 $V^*$ 上的定义, 左边等于 $det (phi^*) dot eta(alpha_1, ..., alpha_n) = det (phi^*)$. 所以 $det (phi^*) = det phi$.
-
-  $phi^*$ 在对偶基下的矩阵是 $A^top$, 因此 $det (A^top) = det (phi^*) = det phi = det A$.
+  另一方面, 按行列式在 $V^*$ 上的定义, 左边等于 $det (phi^*) dot eta(alpha_1, ..., alpha_n) = det (phi^*)$. 又 $det A = det phi$, 所以 $det (phi^*) = det phi$, 即
+  $
+    det A^top = det (phi^*) = det phi = det A.
+  $
 ]
 
 #example[

@@ -192,10 +192,6 @@ $
 ]
 
 #exercise[
-  设 $T$ 与 $T'$ 都满足张量积的万有性质. 证明满足 $times.o' = Phi compose times.o$ 的同构 $Phi$ 只有一个.
-]
-
-#exercise[
   证明 $u_i times.o v_j$ ($i = 1, ..., m$, $j = 1, ..., n$) 构成 $U times.o V$ 的一组基.
 ]
 
@@ -282,7 +278,7 @@ $
 两项分别属于 $I$. 所以 $A quo I$ 是代数, 称为 $A$ 的*商代数*. 这个构造和商空间是平行的.
 
 #definition[
-  设 $V$ 是线性空间. 记 $I$ 为 $T(V)$ 中由所有 $u times.o v - v times.o u$ ($u, v in V$) 生成的理想: 它由这些元素以及它们与 $T(V)$ 中任意元素的乘积张成. 任意多个双侧理想的交仍是双侧理想, 所以最小的双侧理想存在. 商代数 $"Sym"(V) = T(V) quo I$ 称为 $V$ 的*对称代数*. 同样地, 取由所有 $v times.o v$ ($v in V$) 生成的双侧理想 $J$, 商代数 $Lambda(V) = T(V) quo J$ 称为 $V$ 的*外代数*.
+  设 $V$ 是线性空间. 记 $I$ 为 $T(V)$ 中由所有 $u times.o v - v times.o u$ ($u, v in V$) 生成的理想: 它由这些元素以及它们与 $T(V)$ 中任意元素的乘积张成. 任意多个双侧理想的交仍是双侧理想, 所以最小的双侧理想存在. 商代数 $"Sym" V = T(V) quo I$ 称为 $V$ 的*对称代数*. 同样地, 取由所有 $v times.o v$ ($v in V$) 生成的双侧理想 $J$, 商代数 $Lambda V = T(V) quo J$ 称为 $V$ 的*外代数*.
 ]
 
 商去 $I$ 后, $u times.o v$ 与 $v times.o u$ 相等; 商去 $J$ 后, $v times.o v = 0$, 再由双线性性得到 $u times.o v = -v times.o u$. 两种情形正好对应双线性型的对称与反对称.
@@ -290,11 +286,11 @@ $
 对称与反对称也可以说成型. 称 $k$ 线性映射 $f: V^k -> W$ *完全对称*, 若交换任意两个变元不改变 $f$ 的值; 称它*完全反对称*, 若交换任意两个变元使 $f$ 变号. 取 $W = RR$, 后一种就是@sec:determinant-trace[]中的完全反对称 $k$ 线性型.
 
 #proposition[
-  设 $W$ 是线性空间. 完全对称 $k$ 线性映射 $V^k -> W$ 与线性映射 $"Sym"^k (V) -> W$ 一一对应; 完全反对称 $k$ 线性映射 $V^k -> W$ 与线性映射 $Lambda^k (V) -> W$ 一一对应.
+  设 $W$ 是线性空间. 完全对称 $k$ 线性映射 $V^k -> W$ 与线性映射 $"Sym"^k V -> W$ 一一对应; 完全反对称 $k$ 线性映射 $V^k -> W$ 与线性映射 $Lambda^k V -> W$ 一一对应.
 ]<prop:sym-exterior-universal>
 
 #proof[
-  先看反对称的情形. 给出 $Lambda^k (V) -> W$ 的线性映射, 把它与 $k$ 线性映射 $(x_1, ..., x_k) |-> x_1 times.o ... times.o x_k$ 复合, 就得到 $V^k$ 上的一个完全反对称 $k$ 线性映射: 交换两个变元时, 它们在 $Lambda^k (V)$ 里的乘积变号.
+  先看反对称的情形. 给出 $Lambda^k V -> W$ 的线性映射, 把它与 $k$ 线性映射 $(x_1, ..., x_k) |-> x_1 times.o ... times.o x_k$ 复合, 就得到 $V^k$ 上的一个完全反对称 $k$ 线性映射: 交换两个变元时, 它们在 $Lambda^k V$ 里的乘积变号.
 
   反方向, 设 $f: V^k -> W$ 完全反对称. 由张量积的万有性质, $f$ 对应 $V^(times.o k)$ 上的线性映射 $tilde(f)$. 两个变元相同时 $f$ 的值为零: 交换这两个相同的变元, 值既应当不变, 又应当变号, 只能为零. 而
   $
@@ -308,23 +304,23 @@ $
 #corollary[
   设 $dim V = n$. 则
   $
-    dim "Sym"^k (V) = binom(n + k - 1, k), space dim Lambda^k (V) = binom(n, k).
+    dim "Sym"^k V = binom(n + k - 1, k), space dim Lambda^k V = binom(n, k).
   $
 ]<cor:sym-exterior-dim>
 
 #proof[
-  取 $W = RR$. 由@prop:sym-exterior-universal, $Lambda^k (V)$ 的维数等于完全反对称 $k$ 线性型空间的维数, 后者由@prop:alternating-dim 是 $binom(n, k)$.
+  取 $W = RR$. 由@prop:sym-exterior-universal, $Lambda^k V$ 的维数等于完全反对称 $k$ 线性型空间的维数, 后者由@prop:alternating-dim 是 $binom(n, k)$.
 
   对对称的情形, 完全对称 $k$ 线性型由它在 $i_1 <= ... <= i_k$ 的基向量组 $(e_(i_1), ..., e_(i_k))$ 上的值决定, 因为交换变元不改变取值; 而这些值可以任意指定, 其余的组合再按交换补全. 这样的下标组个数是把 $k$ 个不可区分的球放进 $n$ 个盒子的方法数, 即 $binom(n + k - 1, k)$. 所以对称部分的维数也是这个数.
 ]
 
-$dim V = n$ 时 $Lambda^n (V)$ 是 1 维的, 而 $Lambda^k (V)$ 在 $k > n$ 时是零空间. 这就是行列式只能有 $n$ 个变元的原因, 也给了行列式一个新的说法.
+$dim V = n$ 时 $Lambda^n V$ 是 1 维的, 而 $Lambda^k (V)$ 在 $k > n$ 时是零空间. 这就是行列式只能有 $n$ 个变元的原因, 也给了行列式一个新的说法.
 
-对线性变换 $phi: V -> V$, 映射 $(x_1, ..., x_n) |-> phi (x_1) times.o ... times.o phi (x_n)$ 完全反对称 $n$ 线性, 由@prop:sym-exterior-universal 对应 $Lambda^n (V)$ 到自身的一个线性映射, 记作 $Lambda^n phi$:
+对线性变换 $phi: V -> V$, 映射 $(x_1, ..., x_n) |-> phi (x_1) times.o ... times.o phi (x_n)$ 完全反对称 $n$ 线性, 由@prop:sym-exterior-universal 对应 $Lambda^n V$ 到自身的一个线性映射, 记作 $Lambda^n phi$:
 $
   Lambda^n phi (x_1 times.o ... times.o x_n) = phi (x_1) times.o ... times.o phi (x_n).
 $
-$Lambda^n (V)$ 是 1 维的, 它到自身的线性映射只能是乘一个常数.
+$Lambda^n V$ 是 1 维的, 它到自身的线性映射只能是乘一个常数.
 
 #proposition[
   设 $dim V = n$, $phi: V -> V$ 是线性变换. 则 $Lambda^n phi$ 是乘 $det phi$ 的映射. 等价地, 对 $V$ 的任一组基 $e_1, ..., e_n$,
@@ -334,9 +330,9 @@ $Lambda^n (V)$ 是 1 维的, 它到自身的线性映射只能是乘一个常数
 ]<prop:determinant-exterior>
 
 #proof[
-  $Lambda^n (V)$ 是 1 维的, 所以 $e_1 times.o ... times.o e_n$ 是一个非零元素, 而 $Lambda^n phi$ 把它送到它的某个常数倍; 换一组基只是把这个元素换成它的非零倍数, 倍数不变. 取满足 $omega(e_1, ..., e_n) = 1$ 的完全反对称 $n$ 线性型 $omega$, 它对应 $Lambda^n (V)$ 上的一个线性泛函, 这个泛函在非零元素上不为零, 因为 $omega$ 不是零型. 对等式两边作用这个泛函: 左边是 $omega(phi (e_1), ..., phi (e_n)) = det phi$, 右边是常数乘 $omega(e_1, ..., e_n) = $ 常数. 所以那个常数就是 $det phi$.
+  $Lambda^n V$ 是 1 维的, 所以 $e_1 times.o ... times.o e_n$ 是一个非零元素, 而 $Lambda^n phi$ 把它送到它的某个常数倍; 换一组基只是把这个元素换成它的非零倍数, 倍数不变. 取满足 $omega(e_1, ..., e_n) = 1$ 的完全反对称 $n$ 线性型 $omega$, 它对应 $Lambda^n V$ 上的一个线性泛函, 这个泛函在非零元素上不为零, 因为 $omega$ 不是零型. 对等式两边作用这个泛函: 左边是 $omega(phi (e_1), ..., phi (e_n)) = det phi$, 右边是常数乘 $omega(e_1, ..., e_n) = $ 常数. 所以那个常数就是 $det phi$.
 ]
 
-行列式因此可以读成 $phi$ 在 1 维空间 $Lambda^n (V)$ 上诱导的伸缩: $Lambda^n (V)$ 中一个非零元素可以看成体积的度量, 它既是单位体积, 也指定了定向; $phi$ 把这个度量乘上 $det phi$, 绝对值是体积的倍数, 符号说明定向有没有翻转.
+行列式因此可以读成 $phi$ 在 1 维空间 $Lambda^n V$ 上诱导的伸缩: $Lambda^n V$ 中一个非零元素可以看成体积的度量, 它既是单位体积, 也指定了定向; $phi$ 把这个度量乘上 $det phi$, 绝对值是体积的倍数, 符号说明定向有没有翻转.
 
 乘性也随之变得一目了然: $Lambda^n (psi compose phi) = Lambda^n psi compose Lambda^n phi$, 而 1 维空间上的两个数乘复合起来, 乘数相乘, 所以 $det(psi compose phi) = det psi dot det phi$.
