@@ -38,7 +38,7 @@
   hydra(1) + h(1fr) + hydra(2) + line(length: 100%, stroke: 0.25pt)
 })
 
-#set text(lang: "zh", size: 11pt, spacing: 0.25em)
+#set text(lang: "zh", size: 10.5pt, spacing: 0.25em)
 #set par(
   first-line-indent: 0em,
   leading: 0.7em,

@@ -448,7 +448,7 @@ _除非特别注明, 本书大部分时候默认线性空间是有限维的._
   + 如果一组向量线性无关, 那么我们总可以加入一些向量, 让它成为一组基.
 ]<cor:basis-completion>
 
-上一节已直观地体会过这一点: 在3维空间中选取两个线性无关的向量, 它们不能张成整个空间; 再加入第三个向量后, 三个向量就能张成整个空间.
+我们在上一节已直观地体会过这一点: 在3维空间中选取两个线性无关的向量, 它们不能张成整个空间; 再加入第三个向量后, 三个向量就能张成整个空间.
 
 下面的定理说明, 基的向量个数与基的选取无关.
 
@@ -480,8 +480,8 @@ _除非特别注明, 本书大部分时候默认线性空间是有限维的._
   如果 $gamma_1 b_1+...+gamma_i b_i+gamma b_(i+1)+delta_(i+2) v_(i+2)+...+delta_k v_k=0$, 那么代入展开可以得到
 
   $
-    (gamma_1+gamma alpha_1) b_1+...+(gamma_i+gamma alpha_i) b_i+gamma beta_(i+1) v_(i+1)+(delta_(i+2)+gamma beta_(i+2)) v_(i+2)+...&+(delta_k+gamma beta_k) v_k\
-    &=0.
+    &(gamma_1+gamma alpha_1) b_1+...+(gamma_i+gamma alpha_i) b_i+gamma beta_(i+1) v_(i+1)+\ &(delta_(i+2)+gamma beta_(i+2)) v_(i+2)+...+(delta_k+gamma beta_k) v_k\
+    =&0.
   $
 
   但是, $b_1,...,b_i,v_(i+1),...,v_k$是线性无关的, 所以由@lem:linear-indep-definition-equiv 以上每个向量前的系数都是0; 特别地 $gamma beta_(i+1)=0$. 但是 $beta_(i+1)!=0$, 所以必须 $gamma=0$.
